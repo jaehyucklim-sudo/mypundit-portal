@@ -1,4 +1,5 @@
-import {quoteEmailTemplate,fillEmailTemplate,validateEmailDraft,buildQuoteEmail} from '../src/quote-email.js';
+import {fillEmailTemplate,validateEmailDraft,buildQuoteEmail} from '../src/quote-email.js';
+import {initializeEmailTemplates,defaultEmailTemplate,emailTemplateLibrary,manageEmailTemplate,saveLegacyEmailTemplate,emailTemplateSource} from './quote-email-templates.mjs';
 import {validateWorkbook} from './validation.mjs';
 import {createHash,randomBytes,scryptSync,timingSafeEqual} from 'node:crypto';
 import {readFile,writeFile,mkdir,rename} from 'node:fs/promises';
@@ -21,6 +22,7 @@ export async function createWorkflow({seed,directory=null,defaultPassword='Mypun
  if(directory){await mkdir(resolve(directory,'files'),{recursive:true});try{state=JSON.parse(await readFile(resolve(directory,'state.json'),'utf8'));}catch(e){if(e.code!=='ENOENT')throw e;}}
  for(const u of state.users)u.password_hash ||= hash(defaultPassword);
  state.resets ||= [];state.mail ||= [];state.sessions ||= {};state.requests ||= {};
+ initializeEmailTemplates(state);
  const sessionId=token=>createHash('sha256').update(String(token)).digest('hex');
  state.settings.proof_guide ||= seed.settings.proof_guide;
  if(state.source_revision!==seed.source_revision){
@@ -73,10 +75,10 @@ export async function createWorkflow({seed,directory=null,defaultPassword='Mypun
  const updateRevision=(obj,v)=>{if(v!==undefined&&Number(v)!==Number(obj?.revision||0))fail('다른 화면에서 수정되었습니다. 새로고침 후 다시 시도해 주세요.',409);};
  const createCase=(a,v)=>{office(a);const user=state.users.find(u=>same(u.id,v.customer_id)&&u.role==='CUSTOMER');if(!user||!Number(user.active))fail('사용할 수 있는 고객을 선택해 주세요.');if(a.role!=='ADMIN'&&!same(user.staff_id,a.id))fail('배정받은 고객만 처리할 수 있습니다.',403);const y=Number(v.business_year),kind=v.kind||'REGULAR';if(!v.name?.trim()||y<1900||y>2100||!['REGULAR','SDOP','SFOP','DFSP'].includes(kind))fail('케이스명, 업무연도와 신고유형을 확인해 주세요.');const cid=id(),base=clone(seed.cases[kind==='REGULAR'?'35':'27']),years=yearList(kind,y);const c={id:cid,customer_id:user.id,staff_id:Number(user.staff_id)||0,name:v.name.trim(),business_year:y,kind,template_version:base.templates.version,stage:'QUOTE',collection_years:years,filing_years:years,revision:1,created_at:now(),updated_at:now(),document_plan:{items:[]},return_guide:''};base.context={case:c,people:[{id:id(),role:'PRIMARY',name:user.name},{id:id(),role:'SPOUSE',name:'배우자'}],notes:[],reviews:[],payments:[],checklist:[],filings:[],archives:[],guide_default:state.settings.worksheet_guides.common,section_defaults:clone(state.settings.worksheet_guides.sections),section_guides:{},section_required:clone(seed.cases[kind==='REGULAR'?'35':'27'].context.section_required)};base.workbooks={};base.status=[];base.quote=null;base.quote_email=null;base.receipt=null;base.files=[];base.signatures=[];base.events=[];base.templates.kind=kind;base.templates.pfic_years=['SFOP','SDOP'].includes(kind)?Array.from({length:4},(_,i)=>y-4+i):years;state.cases[cid]=base;event(base,a,'케이스 개설',cid);return names(c);};
  const quoteData=v=>{const items=(v.items||[]).map(i=>({...i,quantity:money(i.quantity),unit_price:money(i.unit_price)})).filter(i=>i.quantity>0);if(!items.length)fail('견적에 포함할 항목을 선택해 주세요.');for(const i of items){if(!i.name?.trim())fail('서비스 항목명을 입력해 주세요.');i.amount=i.quantity*i.unit_price;}const supply=items.reduce((n,i)=>n+i.amount,0),vat_rate=Number(v.vat_rate??10),vat=Math.round(supply*vat_rate/100),total=supply+vat,deposit=money(v.deposit);if(deposit>total)fail('계약금은 총 견적금액을 초과할 수 없습니다.');if(![0,10].includes(vat_rate))fail('부가세율은 0% 또는 10%를 선택해 주세요.');return {items,supply,vat,vat_rate,total,deposit,agreement:v.agreement||''};};
- const emailTemplate=()=>state.quote_email_template||quoteEmailTemplate;
+ const emailTemplate=()=>defaultEmailTemplate(state);
  const emailModel=(s,quote=s.quote)=>({case:{id:s.context.case.id,name:s.context.case.name},customer:((u)=>({name:u.name,email:u.email||u.login}))(customer(s.context.case)),staff:((u)=>({name:u?.name||'담당자',email:u?.email||''}))(state.users.find(u=>same(u.id,s.context.case.staff_id))),quote:quote||{items:[],total:0,vat:0,deposit:0},portalOrigin});
- const emailDraft=s=>s.quote_email||{...fillEmailTemplate(emailTemplate(),emailModel(s)),revision:0};
- const sendQuoteEmail=s=>{const draft=validateEmailDraft(emailDraft(s)),rendered=buildQuoteEmail(emailModel(s),draft),m=addMail(customer(s.context.case),rendered.subject,rendered.body,rendered.href);Object.assign(m,{html:rendered.html,case_id:s.context.case.id,quote_id:s.quote.id,quote_version:s.quote.version,email_snapshot:clone(draft),template_revision:emailTemplate().revision||0});return m;};
+ const emailDraft=s=>s.quote_email||{...fillEmailTemplate(emailTemplate(),emailModel(s)),revision:0,template_id:emailTemplate().id,template_revision:emailTemplate().revision||0,template_name:emailTemplate().name};
+ const sendQuoteEmail=s=>{const source=emailDraft(s),draft=validateEmailDraft(source),rendered=buildQuoteEmail(emailModel(s),draft),m=addMail(customer(s.context.case),rendered.subject,rendered.body,rendered.href);Object.assign(m,{html:rendered.html,case_id:s.context.case.id,quote_id:s.quote.id,quote_version:s.quote.version,email_snapshot:clone(draft),template_id:source.template_id||null,template_name:source.template_name||null,template_revision:source.template_revision??null});return m;};
  const fileMeta=(s,a)=>s.files.filter(f=>!f.deleted&&(a.role!=='CUSTOMER'||['SOURCE','SIGNED'].includes(f.category)||Number(f.public_customer)===1));
  const memoryFiles=new Map();
  async function run(action,v={},token='',preview=''){
@@ -110,10 +112,12 @@ export async function createWorkflow({seed,directory=null,defaultPassword='Mypun
    case 'catalog':office(a);return state.catalog;
    case 'catalog_save':admin(a);updateRevision(state.catalog,v.revision);state.catalog={services:v.services.map(x=>({...x,id:x.id||id()})),documents:v.documents.map(({draft,...x})=>({...x,id:x.id||id()})),revision:state.catalog.revision+1};return state.catalog;
    case 'quote_email_template':office(a);return emailTemplate();
-   case 'quote_email_template_save':{admin(a);updateRevision(emailTemplate(),v.revision);const t=validateEmailDraft(v);for(const text of Object.values(t))for(const [,key] of text.matchAll(/\{\{(.*?)\}\}/g))if(!['고객명','담당자명','담당자이메일','케이스명'].includes(key))fail('사용할 수 없는 자동 입력 변수입니다: '+key);state.quote_email_template={...t,revision:(emailTemplate().revision||0)+1};return state.quote_email_template;}
-   case 'quote_email_preview':{office(a);const q=v.quote?(v.quote.items?.some(i=>Number(i.quantity)>0)?quoteData(v.quote):{items:[],total:0,vat:0,deposit:0}):s.quote;return {model:emailModel(s,q),draft:emailDraft(s),template:emailTemplate(),can_edit_template:a.role==='ADMIN'};}
-   case 'quote_email_draft_save':{office(a);updateRevision(s.quote_email,v.revision);s.quote_email={...validateEmailDraft(v,{allowEmpty:true}),revision:(s.quote_email?.revision||0)+1,updated_at:now()};return s.quote_email;}
-   case 'quote_email_send':{office(a);if(!['new','revise','resend'].includes(v.mode))fail('견적 전송 방식을 확인해 주세요.');updateRevision(s.quote_email,v.email_revision);s.quote_email={...validateEmailDraft(v.email),revision:(s.quote_email?.revision||0)+1,updated_at:now()};if(v.mode==='resend')return run('quote_send',{case_id:cid,revision:v.quote?.revision},token);const saved=await run('quote_save',{...v.quote,case_id:cid,...(v.mode==='revise'?{revise_sent_id:v.quote?.id}:{})},token);if(v.mode==='revise')return saved;return run('quote_send',{case_id:cid,revision:saved.revision},token);}
+   case 'quote_email_template_save':admin(a);return saveLegacyEmailTemplate(state,v,a.id);
+   case 'quote_email_templates':office(a);return emailTemplateLibrary(state,a.role==='ADMIN');
+   case 'quote_email_template_manage':admin(a);return manageEmailTemplate(state,v,a.id);
+   case 'quote_email_preview':{office(a);const q=v.quote?(v.quote.items?.some(i=>Number(i.quantity)>0)?quoteData(v.quote):{items:[],total:0,vat:0,deposit:0}):s.quote;return {model:emailModel(s,q),draft:emailDraft(s),has_saved_draft:!!s.quote_email,template:emailTemplate(),templates:emailTemplateLibrary(state,false).items,default_template_id:emailTemplate().id,can_edit_template:a.role==='ADMIN'};}
+   case 'quote_email_draft_save':{office(a);updateRevision(s.quote_email,v.revision);s.quote_email={...validateEmailDraft(v,{allowEmpty:true}),...emailTemplateSource(state,v,s.quote_email),revision:(s.quote_email?.revision||0)+1,updated_at:now()};return s.quote_email;}
+   case 'quote_email_send':{office(a);if(!['new','revise','resend'].includes(v.mode))fail('견적 전송 방식을 확인해 주세요.');updateRevision(s.quote_email,v.email_revision);s.quote_email={...validateEmailDraft(v.email),...emailTemplateSource(state,v,s.quote_email),revision:(s.quote_email?.revision||0)+1,updated_at:now()};if(v.mode==='resend')return run('quote_send',{case_id:cid,revision:v.quote?.revision},token);const saved=await run('quote_save',{...v.quote,case_id:cid,...(v.mode==='revise'?{revise_sent_id:v.quote?.id}:{})},token);if(v.mode==='revise')return saved;return run('quote_send',{case_id:cid,revision:saved.revision},token);}
    case 'quote':return effective.role==='CUSTOMER'&&!s.quote?.sent?(latest(s,'QUOTE')?.snapshot||null):s.quote;
    case 'quote_save':{
     office(a);updateRevision(s.quote,v.revision);
@@ -220,7 +224,7 @@ export async function createWorkflow({seed,directory=null,defaultPassword='Mypun
   }
  }
  // Queries stay ordered after writes without copying or saving the entire state.
- const readOnlyActions=new Set(['quote_email_template','quote_email_preview','session','find_id','local_mail','case','cases','users','customer','settings','catalog','templates','workbook','workbook_status','files','quote','receipt','messages','events','archive','signatures','knowledge']);
+ const readOnlyActions=new Set(['quote_email_templates','quote_email_template','quote_email_preview','session','find_id','local_mail','case','cases','users','customer','settings','catalog','templates','workbook','workbook_status','files','quote','receipt','messages','events','archive','signatures','knowledge']);
  async function api(action,v={},token='',preview='',options={}){
   const work=sequence.then(async()=>{
    if(readOnlyActions.has(action)&&!(action==='workbook'&&truth(v.reveal)))return clone(await run(action,v,token,preview));

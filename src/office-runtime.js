@@ -1,4 +1,5 @@
 import {openQuoteEmailComposer} from './quote-email-composer.js';
+import {mountQuoteEmailSettings} from './quote-email-settings.js';
 import {worksheetGuideTitles,worksheetGuideNote,worksheetGuidePreview,sentQuoteReviews,quoteHistoryPanel,balanceComparisonTable} from './original-helpers.js';
 import {mountPortalMessages} from './original-messages.js';
 import {request,fileLink,sessionToken} from './local-api.js';
@@ -280,11 +281,13 @@ window.PortalOffice2={workHead:officeWorkHeadHTML,async render(X){
    yearPanel.querySelector('#office-years2').onsubmit=async e=>{e.preventDefault();const btn=e.target.querySelector('[type=submit]');btn.disabled=true;try{const v=Object.fromEntries(new FormData(document.querySelector('#settings2')));await api('settings_save',{years:years.join(', '),upload_mb:v.upload_mb,bank:{bank:v.bank_name,account:v.bank_account,holder:v.bank_holder}});yearInput.value=years.join(', ');X.setDirty(false);status().textContent='저장했습니다.';notice('업무연도를 저장했습니다.',true);}catch(err){status().textContent=err.message;notice(err.message);}finally{btn.disabled=false;}};};
   drawYears();
   operations.id='office-setting-operations2';
-  const entries=[['staff','담당자 관리',staffPanel],['years','업무연도 관리',yearPanel],['operations','운영 설정',operations]];
-  const head=document.createElement('section');head.className='app-panel basic-info-head';head.innerHTML=heading('설정','업무를 담당하는 직원 정보와 신고 업무연도를 관리합니다.')+`<div class="ws-tabs is-simple"><div class="ws-tab-list" role="tablist" aria-label="설정 항목">${entries.map(([key,title])=>`<button type="button" id="office-tab-${key}2" class="ws-tab" role="tab" aria-controls="office-setting-${key}2" data-setting2="${key}">${title}</button>`).join('')}</div></div>`;
+  const emailPanel=document.createElement('section');emailPanel.className='app-panel basic-info-panel';emailPanel.id='office-setting-email2';
+  let emailMounted=false,emailDirty=false;const originalDirty=B.isDirty;B.isDirty=()=>originalDirty()||emailDirty;
+  const entries=[['staff','담당자 관리',staffPanel],['years','업무연도 관리',yearPanel],['operations','운영 설정',operations],['email','이메일 템플릿',emailPanel]];
+  const head=document.createElement('section');head.className='app-panel basic-info-head';head.innerHTML=heading('설정','직원, 업무연도, 운영 정보와 이메일 템플릿을 관리합니다.')+`<div class="ws-tabs is-simple"><div class="ws-tab-list" role="tablist" aria-label="설정 항목">${entries.map(([key,title])=>`<button type="button" id="office-tab-${key}2" class="ws-tab" role="tab" aria-controls="office-setting-${key}2" data-setting2="${key}">${title}</button>`).join('')}</div></div>`;
   root.replaceChildren(head,...entries.map(e=>e[2]));
-  const select=key=>entries.forEach(([k,t,p])=>{p.hidden=k!==key;p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby',`office-tab-${k}2`);const b=head.querySelector(`[data-setting2="${k}"]`);b.classList.toggle('is-active',k===key);b.setAttribute('aria-selected',String(k===key));b.tabIndex=k===key?0:-1;});
-  head.querySelectorAll('[data-setting2]').forEach(b=>{b.onclick=()=>select(b.dataset.setting2);b.onkeydown=e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();const i=entries.findIndex(x=>x[0]===b.dataset.setting2),key=entries[(i+(e.key==='ArrowRight'?1:-1)+entries.length)%entries.length][0];select(key);head.querySelector(`[data-setting2="${key}"]`).focus();};});select('staff');return true;
+  const select=async key=>{entries.forEach(([k,t,p])=>{p.hidden=k!==key;p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby',`office-tab-${k}2`);const b=head.querySelector(`[data-setting2="${k}"]`);b.classList.toggle('is-active',k===key);b.setAttribute('aria-selected',String(k===key));b.tabIndex=k===key?0:-1;});const url=new URL(location.href);url.searchParams.set('tab',key);history.replaceState(history.state,'',url);if(key==='email'&&!emailMounted){emailMounted=true;await mountQuoteEmailSettings({root:emailPanel,api,signal:B.signal,onDirty:value=>emailDirty=value});}};
+  head.querySelectorAll('[data-setting2]').forEach(b=>{b.onclick=()=>select(b.dataset.setting2);b.onkeydown=e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();const i=entries.findIndex(x=>x[0]===b.dataset.setting2),key=entries[(i+(e.key==='ArrowRight'?1:-1)+entries.length)%entries.length][0];select(key);head.querySelector(`[data-setting2="${key}"]`).focus();};});const initial=new URL(location.href).searchParams.get('tab');await select(entries.some(e=>e[0]===initial)?initial:'staff');return true;
  }
  if(B.case_id&&B.view==='quote'){
   const [q,catalog,receipt]=await Promise.all([api('quote',null,{case_id:B.case_id}),api('catalog'),api('receipt',null,{case_id:B.case_id})]);

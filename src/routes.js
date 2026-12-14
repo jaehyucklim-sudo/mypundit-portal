@@ -7,7 +7,7 @@ function screen(){
   if(location.pathname.includes('customer-detail')||view==='customer'||(view==='dashboard'&&query.has('case_id')))return 'admin-customer-detail';
   if(location.pathname.includes('customer-cases')||view==='cases')return 'admin-cases';
   if(view==='catalog')return 'admin-catalog-'+(query.get('tab')||'services');
-  if(view==='settings')return 'admin-settings-'+(query.get('tab')||'staff');
+  if(view==='settings')return 'admin-settings-'+(query.get('tab')==='email'?'staff':query.get('tab')||'staff');
   if(view==='files')return 'admin-'+(query.get('panel')==='uploads'?'uploads':'documents');
   if(view==='sign'||view==='return')return 'admin-'+(query.get('panel')==='returns'||view==='return'?'returns':'sign');
   if(view==='work'||view==='workbook')return 'admin-workbook'+(query.get('section')&&query.get('section')!=='personal'?'-'+query.get('section'):'');

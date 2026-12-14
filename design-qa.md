@@ -29,3 +29,8 @@
 실제 외부 발송 및 실제 이메일 클라이언트 호환성 검사는 수행하지 않았다. 원본 홈페이지 변경·외부 배포 없음. 기존 포털 복제 감사는 [이전 보고서](qa/design-qa.before-quote-email.md)에 보존했다.
 
 [사용 방법과 개발사 연결 설명](docs/quote-email-template.md)
+## 2026-12-14 — Settings email template library
+
+Moved reusable template management into Settings → 이메일 템플릿 using the existing tabs and panel structure. Added named templates, copy, default selection, disable/restore, sample preview and administrator-only writes. Customer composers now select/apply templates; existing drafts and sent emails remain independent. Fixed the new email tab route to reuse the Settings shell rather than the dashboard shell.
+
+Verified desktop and 390px mobile UI and the full local compose/save/reopen/send flow in an isolated data directory. Keyboard tab navigation, unsaved edit cancel, invalid variable errors, default-template disabled action and narrow preview overflow were checked. All 44 automated tests, syntax checks and final build passed. See qa/email-template-settings/verification.md and before/after screenshots for evidence. Actual external email delivery remains outside this local feature.

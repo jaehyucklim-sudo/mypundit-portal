@@ -1,6 +1,7 @@
 import sanitize,{Parser} from './vendor/email-sanitizer.js';
 
-export const richKeys=['consultation','body','highlight','closing'];
+export const notificationRichKeys=['body','highlight','closing','step_1_body','step_2_body','step_3_body','notice'];
+export const richKeys=['consultation',...notificationRichKeys];
 export const escapeRich=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const plainToRich=text=>String(text||'').split(/\n\s*\n/).map(p=>'<p>'+escapeRich(p).replaceAll('\n','<br>')+'</p>').join('');
 const color=/^(#[a-f0-9]{3,8}|rgba?\([\d\s,.%]+\)|[a-z]{3,20})$/i;

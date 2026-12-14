@@ -72,7 +72,7 @@ test('settings template library migrates the existing common wording and survive
   let e=await createWorkflow({seed:{...seed,quote_email_template:custom},directory,defaultPassword:password});
   const admin=(await e.api('login',{login:'admin',password})).token;
   let library=await e.api('quote_email_templates',{},admin);
-  assert.equal(library.items.filter(t=>t.kind==='GENERAL').length,3);assert.equal(library.items.filter(t=>t.kind==='QUOTE').length,1);assert.equal(library.items[0].subject,custom.subject);assert.equal(library.items[0].revision,7);
+  assert.equal(library.items.filter(t=>t.kind==='GENERAL').length,5);assert.equal(library.items.filter(t=>t.kind==='QUOTE').length,1);assert.equal(library.items[0].subject,custom.subject);assert.equal(library.items[0].revision,7);
   const created=await e.api('quote_email_template_manage',{mode:'save',name:'수정 견적 안내',...email,library_revision:library.revision},admin);
   library=await e.api('quote_email_templates',{},admin);
   await e.api('quote_email_template_manage',{mode:'default',id:created.id,library_revision:library.revision},admin);

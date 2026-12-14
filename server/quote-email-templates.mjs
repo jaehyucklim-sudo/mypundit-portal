@@ -1,7 +1,7 @@
 import {randomUUID} from 'node:crypto';
 import {quoteEmailTemplate,validateEmailDraft} from '../src/quote-email.js';
 import {notificationTemplate,validateNotificationDraft} from '../src/notification-email.js';
-import {submissionCompleteTemplate,temporaryPasswordTemplate} from '../src/progress-email.js';
+import {submissionCompleteTemplate,temporaryPasswordTemplate,draftCompleteTemplate,filingCompleteTemplate} from '../src/progress-email.js';
 
 const fail=(message,status=400)=>{throw Object.assign(new Error(message),{status});};
 const timestamp=()=>new Date().toISOString();
@@ -25,6 +25,13 @@ export function initializeEmailTemplates(state){
   if(!library.password_template_initialized){
     library.items.push({...temporaryPasswordTemplate,id:'notification-temporary-password',name:'임시 비밀번호 발급 안내',active:true,updated_at:null});
     library.password_template_initialized=true;library.revision++;
+  }
+  if(!library.filing_templates_initialized){
+    for(const [template,id,name] of [
+      [draftCompleteTemplate,'notification-draft-complete','신고서 초안 완료 안내'],
+      [filingCompleteTemplate,'notification-filing-complete','세금 신고 최종 완료 안내']
+    ])if(!library.items.some(item=>item.id===id))library.items.push({...template,id,name,active:true,updated_at:null});
+    library.filing_templates_initialized=true;library.revision++;
   }
 }
 export function defaultEmailTemplate(state){

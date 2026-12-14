@@ -51,3 +51,8 @@ Desktop 1280px and mobile 390×844 checks covered editor/modal, rich table/photo
 Reused the existing Pretendard form controls, focus ring and help/status styles. A search field above the recipient select filters customer and case names immediately, ignores case and extra spaces, and supports multiple words. The current recipient remains in a separate option group if outside the results. Search text stays outside the email form and cannot change or dirty its draft.
 
 Verified desktop and 390×844 mobile: partial names, case-name/multiple-word search, no results, clear, keyboard Tab to selection, selected customer preview, and canceling a recipient change with unsaved text. Search/no-results preserved the recipient and draft; mobile dialog/edit scroll widths matched client widths (357/342px), with no horizontal overflow. Syntax and production build passed. Evidence and checked limits: [verification](qa/customer-search/verification.md).
+## 2026-12-14 — Filing notification presets
+
+Added 신고서 초안 완료 안내 with three editable numbered steps and 세금 신고 최종 완료 안내 with an optional additional-notice panel, following the supplied references. Both reuse Pretendard, rich editing, customer variables, drafts and immutable local delivery. Existing templates are preserved; new presets seed only once. Customer-specific bank/amount/schedule text is edited per customer.
+
+Verified desktop/390px layouts, step rich editing and save/reopen, notice hide/show, customer draft save/reopen/local delivery, and mobile preview. Full 54/54 tests, syntax and build passed. [Visual and interaction evidence](qa/filing-email/verification.md).

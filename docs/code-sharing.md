@@ -52,4 +52,9 @@ npm test
 
 ## 다른 개발자에게 공유
 
-비공개 저장소는 초대한 GitHub 계정만 접근할 수 있습니다. 저장소의 Settings → Collaborators에서 필요한 개발자 계정을 초대하고 저장소 주소를 전달하세요. 저장소 링크와 실행 사이트 링크는 서로 다릅니다.
+이 저장소는 공개되어 있어 계정 초대 없이 아래 링크로 코드를 열람하거나 내려받을 수 있습니다.
+
+- [GitHub 저장소](https://github.com/jaehyucklim-sudo/mypundit-portal)
+- [최신 코드 ZIP 다운로드](https://github.com/jaehyucklim-sudo/mypundit-portal/archive/refs/heads/main.zip)
+
+저장소에 직접 변경사항을 올릴 개발자는 Settings → Collaborators에서 별도로 초대합니다. 공개 열람·다운로드만으로 쓰기 권한이 생기지는 않습니다. 저장소 링크와 실행 사이트 링크는 서로 다릅니다.

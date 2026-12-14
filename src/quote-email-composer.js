@@ -27,7 +27,7 @@ export async function openQuoteEmailComposer({api,caseId,quote,mode='new',onSent
   dialog.querySelector('.qe-send').onclick=()=>{if(!form.reportValidity())return;void work(async()=>{const email=validateEmailDraft(read(form));if(!data.model.quote.items.length)throw Error('견적 화면에서 수량이 있는 서비스 항목을 선택해 주세요.');const result=await api('quote_email_send',{case_id:caseId,mode,quote,email,email_revision:draft.revision,...source});saved=JSON.stringify({...email,...source});dialog.close();await onSent(result);});};
   dialog.querySelector('.qe-refresh').onclick=()=>work(async()=>{
     const library=await api('quote_email_templates'),selected=picker.value;
-    templates=library.items.filter(t=>t.active);data.default_template_id=library.default_id;
+    templates=library.items.filter(t=>t.active&&t.kind!=='GENERAL');data.default_template_id=library.default_id;
     picker.replaceChildren(...templates.map(t=>{const option=document.createElement('option');option.value=t.id;option.textContent=t.name+(t.id===library.default_id?' (기본)':'');return option;}));
     picker.value=templates.some(t=>t.id===selected)?selected:library.default_id;
     status('템플릿 목록을 새로고침했습니다. 작성 중인 고객별 문구는 유지됩니다.');

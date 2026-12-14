@@ -72,13 +72,13 @@ test('settings template library migrates the existing common wording and survive
   let e=await createWorkflow({seed:{...seed,quote_email_template:custom},directory,defaultPassword:password});
   const admin=(await e.api('login',{login:'admin',password})).token;
   let library=await e.api('quote_email_templates',{},admin);
-  assert.equal(library.items.length,1);assert.equal(library.items[0].subject,custom.subject);assert.equal(library.items[0].revision,7);
+  assert.equal(library.items.filter(t=>t.kind==='GENERAL').length,1);assert.equal(library.items.filter(t=>t.kind==='QUOTE').length,1);assert.equal(library.items[0].subject,custom.subject);assert.equal(library.items[0].revision,7);
   const created=await e.api('quote_email_template_manage',{mode:'save',name:'수정 견적 안내',...email,library_revision:library.revision},admin);
   library=await e.api('quote_email_templates',{},admin);
   await e.api('quote_email_template_manage',{mode:'default',id:created.id,library_revision:library.revision},admin);
   e=await createWorkflow({seed,directory,defaultPassword:password});
   library=await e.api('quote_email_templates',{},admin);
-  assert.equal(library.items.length,2);assert.equal(library.default_id,created.id);
+  assert.equal(library.items.filter(t=>t.kind==='QUOTE').length,2);assert.equal(library.default_id,created.id);
   assert.equal((await e.api('quote_email_template',{},admin)).name,'수정 견적 안내');
  }finally{await rm(directory,{recursive:true,force:true});}
 });
@@ -87,7 +87,7 @@ test('template management validates names and variables, controls archive/defaul
  const t=await setup();
  const staffLogin=t.e.exportState().users.find(u=>u.id===2).login;
  const staff=(await t.e.api('login',{login:staffLogin,password})).token;
- const get=actor=>t.e.api('quote_email_templates',{},actor||t.admin);
+ const get=async actor=>{const result=await t.e.api('quote_email_templates',{},actor||t.admin);return {...result,items:result.items.filter(item=>item.kind==='QUOTE')};};
  const change=async value=>t.e.api('quote_email_template_manage',{library_revision:(await get()).revision,...value},t.admin);
  let library=await get();const original=library.items[0];
  await assert.rejects(change({mode:'save',...email,name:''}),/이름/);

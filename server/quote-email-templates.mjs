@@ -1,24 +1,33 @@
 import {randomUUID} from 'node:crypto';
 import {quoteEmailTemplate,validateEmailDraft} from '../src/quote-email.js';
+import {notificationTemplate,validateNotificationDraft} from '../src/notification-email.js';
 
 const fail=(message,status=400)=>{throw Object.assign(new Error(message),{status});};
 const timestamp=()=>new Date().toISOString();
 export function initializeEmailTemplates(state){
-  if(state.quote_email_templates)return;
-  const existing=state.quote_email_template||quoteEmailTemplate;
-  state.quote_email_templates={revision:0,default_id:'quote-default',items:[{
-    ...existing,id:'quote-default',name:'기본 견적 안내',active:true,updated_at:null
-  }]};
+  if(!state.quote_email_templates){
+    const existing=state.quote_email_template||quoteEmailTemplate;
+    state.quote_email_templates={revision:0,default_id:'quote-default',items:[{
+      ...existing,kind:'QUOTE',id:'quote-default',name:'기본 견적 안내',active:true,updated_at:null
+    }]};
+  }
+  const library=state.quote_email_templates;
+  for(const item of library.items)item.kind ||= 'QUOTE';
+  if(!library.general_initialized){
+    library.items.push({...notificationTemplate,id:'notification-general',name:'범용 알림',active:true,updated_at:null});
+    library.general_initialized=true;library.revision++;
+  }
 }
 export function defaultEmailTemplate(state){
   const library=state.quote_email_templates;
   return library.items.find(t=>t.id===library.default_id);
 }
-export function emailTemplateLibrary(state,canManage){
+export function emailTemplateLibrary(state,canManage,kind){
   const library=state.quote_email_templates;
-  return {...library,items:library.items.filter(t=>canManage||t.active),can_manage:canManage};
+  return {...library,items:library.items.filter(t=>(canManage||t.active)&&(!kind||t.kind===kind)),can_manage:canManage};
 }
-function validatedFields(value){
+function validatedFields(value,kind){
+  if(kind==='GENERAL')return validateNotificationDraft(value,{template:true});
   const fields=validateEmailDraft(value);
   for(const text of Object.values(fields))for(const [,key] of text.matchAll(/\{\{(.*?)\}\}/g)){
     if(!['고객명','담당자명','담당자이메일','케이스명'].includes(key))fail('사용할 수 없는 자동 입력 변수입니다: '+key);
@@ -35,13 +44,16 @@ export function manageEmailTemplate(state,value,actorId){
     if(!name||name.length>80)fail('템플릿 이름을 1~80자로 입력해 주세요.');
     if(library.items.some(t=>t.name.toLowerCase()===name.toLowerCase()&&(value.mode==='duplicate'||t!==item)))fail('이미 사용 중인 템플릿 이름입니다. 다른 이름을 입력해 주세요.');
     if(value.mode==='duplicate'&&!item)fail('복제할 템플릿을 선택해 주세요.');
-    const fields=validatedFields(value.mode==='duplicate'?item:value);
+    const kind=item?.kind||value.kind||'QUOTE';
+    if(!['QUOTE','GENERAL'].includes(kind)||item&&value.kind&&value.kind!==item.kind)fail('기존 템플릿의 형식은 변경할 수 없습니다. 새 템플릿을 추가해 주세요.');
+    const fields=validatedFields(value.mode==='duplicate'?item:value,kind);
     if(!item||value.mode==='duplicate'){
-      item={id:'quote-'+randomUUID(),active:true,revision:0};library.items.push(item);
+      item={id:(kind==='GENERAL'?'notification-':'quote-')+randomUUID(),kind,active:true,revision:0};library.items.push(item);
     }
     Object.assign(item,fields,{name});
   }else if(value.mode==='default'){
     if(!item?.active)fail('사용 중인 템플릿만 기본으로 지정할 수 있습니다.');
+    if(item.kind!=='QUOTE')fail('견적 안내 형식만 기본 견적 템플릿으로 지정할 수 있습니다.');
     library.default_id=item.id;
   }else if(value.mode==='archive'||value.mode==='restore'){
     if(!item)fail('템플릿을 선택해 주세요.');
@@ -59,12 +71,13 @@ export function saveLegacyEmailTemplate(state,value,actorId){
   if(value.revision!==undefined&&Number(value.revision)!==Number(template.revision||0))fail('다른 화면에서 수정되었습니다. 새로고침 후 다시 시도해 주세요.',409);
   return manageEmailTemplate(state,{...value,id:template.id,name:template.name,mode:'save',library_revision:state.quote_email_templates.revision},actorId);
 }
-export function emailTemplateSource(state,value,previous){
+export function emailTemplateSource(state,value,previous,kind='QUOTE'){
   if(value.template_id===undefined)return previous?.template_id?{
     template_id:previous.template_id,template_revision:previous.template_revision,template_name:previous.template_name
   }:{};
   const item=state.quote_email_templates.items.find(t=>t.id===value.template_id);
   if(!item)fail('선택한 이메일 템플릿을 찾을 수 없습니다.');
+  if(item.kind!==kind)fail('이메일 용도에 맞는 템플릿을 선택해 주세요.');
   const revision=Number(value.template_revision);
   if(!Number.isInteger(revision)||revision<0||revision>item.revision)fail('이메일 템플릿 버전을 확인해 주세요.');
   if(!item.active&&!(previous?.template_id===item.id&&previous.template_revision===revision))fail('사용 중지된 템플릿입니다. 다른 템플릿을 선택해 주세요.');

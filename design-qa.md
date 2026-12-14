@@ -34,3 +34,9 @@
 Moved reusable template management into Settings → 이메일 템플릿 using the existing tabs and panel structure. Added named templates, copy, default selection, disable/restore, sample preview and administrator-only writes. Customer composers now select/apply templates; existing drafts and sent emails remain independent. Fixed the new email tab route to reuse the Settings shell rather than the dashboard shell.
 
 Verified desktop and 390px mobile UI and the full local compose/save/reopen/send flow in an isolated data directory. Keyboard tab navigation, unsaved edit cancel, invalid variable errors, default-template disabled action and narrow preview overflow were checked. All 44 automated tests, syntax checks and final build passed. See qa/email-template-settings/verification.md and before/after screenshots for evidence. Actual external email delivery remains outside this local feature.
+
+## 2026-12-14 — General notification template
+
+Added a GENERAL template alongside QUOTE using the same Pundit logo, Pretendard, blue actions, Settings forms and email preview shell. Editable heading/body/optional highlight/closing/optional button replace quote-only content. Optional sections disappear when empty. The new manual composer selects a customer/case, preserves per-template drafts and records an immutable local notification without advancing the case or changing its quote.
+
+Verified the existing UI before changes and desktop/390px editor, preview and compose flow afterward. Customer-change cancellation preserves recipient and text. Invalid links retain input; missing required fields switch the mobile preview back to editing. Full suite 47/47 passed. Isolated QA data only. Sender settings and workflow-triggered notifications remain deferred. Evidence: qa/general-email/verification.md.

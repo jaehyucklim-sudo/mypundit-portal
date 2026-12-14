@@ -74,3 +74,7 @@ API: `quote_email_templates`(목록), `quote_email_template_manage`(관리), `qu
 - 데스크톱과 390×844 모바일에서 목록·편집·미리보기를 확인했다. 모바일 설정 본문과 두 이메일 미리보기의 가로 넘침은 0이다.
 - 본 실행본의 고객 데이터에 테스트 저장이나 전송을 하지 않았다. 원본 사이트와 실제 발송 연동은 변경하지 않았다.
 - 상세 증거: qa/email-template-settings/verification.md 및 해당 폴더의 캡처.
+
+## 범용 알림 추가
+
+견적 표가 없는 별도 GENERAL 형식을 설정에 추가했다. [범용 알림 사용법](general-notification-template.md)을 참고한다. 기존 견적 기본 템플릿과 작성창은 QUOTE 형식만 사용한다. 발신 주소·단계별 자동 발송 규칙은 변경하지 않았다.

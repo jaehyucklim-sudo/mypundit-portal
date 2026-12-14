@@ -44,8 +44,9 @@ npm run dev
 ```sh
 npm run check
 npm test
-npm run build
 ```
+
+`npm test`는 먼저 빌드한 뒤 전체 테스트를 실행합니다. 화면과 Sites 전달용 파일만 만들려면 `npm run build`를 실행하세요.
 
 정적 파일만 배포하면 로그인·저장 기능은 작동하지 않습니다. `npm run preview`는 빌드된 화면과 Node.js 로컬 API를 함께 실행합니다. `worker/`의 Sites 어댑터는 정적 화면 전달용이며 전체 업무 API를 대체하지 않습니다.
 

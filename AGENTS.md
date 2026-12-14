@@ -13,3 +13,4 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 - From this point, edit and test locally only; do not modify the original hosted portal.
 - The user-provided quote email reference is the layout target: Pundit branding and assigned staff, personalized consultation text in a pale blue panel, automatic quote totals/deposit/VAT and selected services, portal CTA, and closing text.
 - Keep customer-specific drafts separate from the reusable default template. Persist an immutable rendered message for each local delivery. Actual external email delivery remains excluded.
+- Email templates must use the same Pretendard Regular (400) and Bold (700) assets as the Mypundit website. Keep email previews sandboxed; provide font loading without enabling scripts or same-origin access.

@@ -26,6 +26,8 @@ const server=createServer(async(req,res)=>{try{
  }
  if(!entry)resolvedFiles.set(path,file);
  const headers={'Content-Type':types[extname(file)]||'application/octet-stream','Cache-Control':entry?'no-store':'private, no-cache','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'self'; script-src 'self' https://t1.kakaocdn.net; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src 'self' blob: https://postcode.map.daum.net https://postcode.map.kakao.com http://postcode.map.kakao.com http://postcode.map.daum.net; object-src 'none'; form-action 'self'"};
+ // Sandboxed email previews have an opaque origin; allow only these public font assets.
+ if(/^\/sub\/portal\/fonts\/Pretendard-(Regular|Bold)\.woff2$/.test(path))headers['Access-Control-Allow-Origin']='*';
  if(!entry){headers.ETag=asset.etag;if(String(req.headers['if-none-match']||'').split(',').map(x=>x.trim().replace(/^W\//,'')).some(x=>x===asset.etag||x==='*')){res.writeHead(304,headers);return res.end();}}
  res.writeHead(200,{...headers,'Content-Length':asset.data.length});res.end(req.method==='HEAD'?undefined:asset.data);
  }catch{res.writeHead(404,{'Content-Type':'text/plain; charset=utf-8'});res.end('파일을 찾을 수 없습니다.');}});

@@ -40,6 +40,12 @@ API: `quote_email_preview`, `quote_email_draft_save`, `quote_email_template`, `q
 
 이번 작성 창은 초기 견적·초기 견적 수정·재발송에 적용했다. 별도 잔금 조정 견적의 발송 화면과 다른 종류의 알림 메일은 기존 흐름을 유지한다.
 
+## 이메일 폰트
+
+이메일 본문과 미리보기는 홈페이지와 같은 Pretendard Regular(400)·Bold(700) WOFF2 파일을 사용한다. 발송 HTML에 포털 주소 기준의 절대 폰트 URL과 `@font-face`를 포함하며, 미리보기는 현재 화면의 호스트를 사용한다. 로컬 메일함에서도 같은 포트의 localhost/127.0.0.1 폰트 주소를 현재 호스트로 표시한다. 이미 보낸 이메일의 저장된 HTML은 변경하지 않는다.
+
+미리보기 iframe의 sandbox는 유지한다. 로컬 서버는 두 공개 폰트 파일에만 CORS를 허용한다. 실제 발송 연결 시에는 HTTPS 폰트 주소와 CORS 응답을 제공해야 한다. Gmail·Outlook 등 웹폰트를 지원하지 않는 수신 환경에서는 대체 글꼴로 표시될 수 있다([지원 현황](https://www.caniemail.com/features/css-at-font-face/)).
+
 ## 검증
 
 - 코드 검사 통과, 전체 자동 검사 41/41 통과. 공통 템플릿 재시작 보존을 추가 확인한 이메일 전용 검사 3/3 통과.

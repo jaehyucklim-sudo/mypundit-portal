@@ -45,4 +45,3 @@ Verified the existing UI before changes and desktop/390px editor, preview and co
 Settings and both customer composers now share a self-hosted rich editor. Photo/table insertion, formatting, expanded editing, save/reopen, customer substitution and immutable local delivery were exercised. Added separate 자료 제출 완료 안내 / 임시 비밀번호 발급 안내 presets from the user's screenshots; existing template/customer/mail data retained.
 
 Desktop 1280px and mobile 390×844 checks covered editor/modal, rich table/photo preview and both new layouts; measured page overflow was zero. Full suite 51/51, email suites 13/13, final persistence/security regression 4/4, syntax and build passed. Details and before/after screenshots: [verification](qa/rich-email-editor/verification.md). Usage and external-mail limitations: [rich editor guide](docs/rich-email-editor.md).
-

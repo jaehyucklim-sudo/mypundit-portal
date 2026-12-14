@@ -1,0 +1,541 @@
+@charset "utf-8";
+
+/* Step3 자료 업로드 — Figma 133:5303 */
+
+.upload-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+}
+
+.upload-check-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.upload-check-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.upload-check-head-left {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.upload-check-title-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.upload-check-title-row .app-section-title {
+  margin: 0;
+  font-size: 22px;
+  line-height: 36px;
+  letter-spacing: -0.44px;
+}
+
+.upload-check-desc {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: -0.32px;
+  color: var(--color-text-sub);
+}
+
+.upload-check-head-right {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-shrink: 0;
+}
+
+.upload-check-count {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 28px;
+  letter-spacing: -0.32px;
+  color: #878787;
+  white-space: nowrap;
+}
+
+.upload-check-count strong {
+  color: var(--color-primary);
+  font-weight: 500;
+}
+
+.upload-check-collapse {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: none;
+  background: none;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 28px;
+  letter-spacing: -0.32px;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.upload-check-collapse img {
+  width: 20px;
+  height: 20px;
+}
+
+.upload-check-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px 40px;
+}
+
+.upload-check-grid.is-collapsed,
+[data-ws-guide-body].is-collapsed {
+  display: none;
+}
+
+@media (max-width:1023px) {
+  .upload-check-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+.upload-check-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.upload-check-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #eee;
+}
+
+.upload-check-col .upload-check-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.upload-check-status {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 500px;
+  box-sizing: border-box;
+}
+
+.upload-check-status.is-done {
+  background: var(--color-primary);
+}
+
+.upload-check-status.is-done img {
+  width: 12px;
+  height: 12px;
+}
+
+.upload-check-status.is-pending {
+  background: #fff;
+  border: 1px solid #dfdfdf;
+}
+
+.upload-check-status.is-pending img {
+  width: 12px;
+  height: 12px;
+}
+
+.upload-check-item-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.upload-check-item-name {
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: -0.32px;
+  color: var(--color-text);
+}
+
+.upload-check-item-meta {
+  flex-shrink: 0;
+  font-size: 14px;
+  line-height: 16px;
+  letter-spacing: -0.28px;
+  white-space: nowrap;
+}
+
+.upload-check-item-meta.is-confirmed {
+  color: var(--color-primary);
+}
+
+.upload-check-item-meta.is-pending {
+  color: #a8a8a8;
+}
+
+/* Figma 133:5383 — 구비서류 업로드 */
+.upload-doc-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 40px;
+  width: 100%;
+}
+
+.upload-doc-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.upload-doc-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  width: 100%;
+}
+
+.upload-section-title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 42px;
+  letter-spacing: -0.56px;
+  color: var(--color-text);
+}
+
+.upload-section-desc {
+  margin: 8px 0 0;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: -0.32px;
+  color: var(--color-text-sub);
+}
+
+.upload-doc-intro .upload-section-desc {
+  margin: 0;
+}
+
+.upload-panel {
+  background: #fcfcfc;
+  border-radius: 24px;
+  padding: 20px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 40px;
+  width: 100%;
+}
+
+.upload-drop-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  width: 100%;
+}
+
+.upload-file-list-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+}
+
+.upload-dropzone {
+  background: #fff;
+  border: 2px dashed #b5cff0;
+  border-radius: 16px;
+  padding: 32px;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.upload-dropzone-inner {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.upload-drop-icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 500px;
+  background: var(--color-primary-soft);
+}
+
+.upload-drop-icon img {
+  width: 26px;
+  height: 22px;
+}
+
+.upload-drop-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.upload-drop-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 30px;
+  letter-spacing: -0.36px;
+  color: var(--color-text);
+}
+
+.upload-drop-title .accent {
+  color: var(--color-primary);
+}
+
+.upload-drop-sub {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: -0.32px;
+  color: var(--color-text-sub);
+}
+
+.upload-file-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.upload-select-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  background: #e7e7e7;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: -0.28px;
+  color: var(--color-text-sub);
+  cursor: pointer;
+}
+
+.upload-format-hint {
+  margin: 0;
+  font-size: 14px;
+  line-height: 16px;
+  letter-spacing: -0.28px;
+  color: #878787;
+}
+
+.upload-file-list-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 30px;
+  letter-spacing: -0.36px;
+  color: var(--color-text);
+}
+
+.upload-file-list-head .count {
+  color: #a8a8a8;
+  font-weight: 500;
+}
+
+.upload-file-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.upload-file-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+.upload-file-row.is-current { background:var(--color-primary-bg); border-color:var(--color-primary); box-shadow:inset 3px 0 0 var(--color-primary); }
+.upload-file-row.is-current .upload-file-name { color:var(--color-primary); font-weight:600; }
+
+.upload-file-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.upload-file-type {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  background: var(--color-primary-soft);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: -0.26px;
+  color: var(--color-primary);
+}
+
+.upload-file-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.upload-file-name {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: -0.32px;
+  color: var(--color-text);
+  word-break: break-all;
+}
+
+.upload-file-meta {
+  margin: 0;
+  font-size: 14px;
+  line-height: 16px;
+  letter-spacing: -0.28px;
+  color: #a8a8a8;
+}
+
+.upload-file-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+.upload-file-state {
+  margin: 0;
+  font-size: 14px;
+  line-height: 16px;
+  letter-spacing: -0.28px;
+  white-space: nowrap;
+}
+
+.upload-file-state.is-done {
+  color: var(--color-primary);
+}
+
+.upload-file-state.is-wait {
+  color: #a8a8a8;
+}
+
+.upload-delete-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  background: #e7e7e7;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: -0.28px;
+  color: var(--color-text-sub);
+  cursor: pointer;
+}
+
+/* Figma 133:5450 — py 20 · 133:5451 gap 10 · BTN px 30 py 18 pill */
+.upload-submit-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 20px 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.upload-submit-actions-inner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.upload-submit-actions .ws-btn {
+  width: auto;
+  flex: 0 0 auto;
+  padding: 18px 30px;
+  border: none;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: -0.32px;
+}
+
+.upload-submit-actions .ws-btn.is-primary {
+  background: #121212;
+  color: #fff;
+}
+
+.upload-submit-actions .ws-btn.is-secondary {
+  background: #e7e7e7;
+  color: #676767;
+}
+
+@media (max-width: 767px) {
+  .upload-submit-actions .ws-btn { height: 40px; padding: 0 16px; line-height: 1.2; box-sizing: border-box; font-size: 14px; }
+  .upload-check-desc,
+  .upload-check-count,
+  .upload-check-collapse,
+  .upload-check-item-name,
+  .upload-section-desc,
+  .upload-drop-sub,
+  .upload-file-name { font-size: 14px; }
+}
+.upload-kind { display: flex; align-items: center; gap: var(--space-12); margin: 0 0 var(--space-12); font-size: var(--font-size-16); line-height: 1.5; }
+.upload-kind select { min-width: 140px; height: 40px; padding: 0 var(--space-12); box-sizing: border-box; }

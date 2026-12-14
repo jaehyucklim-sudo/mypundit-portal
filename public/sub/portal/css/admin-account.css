@@ -1,0 +1,19 @@
+@charset "utf-8";
+/* Account creation only; shared customer form and process-button styles are reused. */
+.account-page-head .app-section-desc {margin-top:8px;}
+.account-panel .app-section-head {margin-bottom:28px;}
+.account-panel h3.app-section-title {font-size:22px;line-height:36px;font-weight:600;letter-spacing:-.44px;}
+.account-panel .account-field-help {margin:0;font-size:14px;line-height:22px;color:var(--color-text-sub);}
+.account-panel .admin-select-button {width:100%;height:60px;}
+.account-panel select[hidden] {display:none;}
+.account-actions {display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-top:32px;padding-top:24px;border-top:1px solid var(--color-border);}
+.account-actions [role=status] {margin-right:auto;}
+.account-actions [hidden] {display:none;}
+.account-actions a {text-decoration:none;}
+@media(max-width:767px){.account-panel .ws-row {flex-direction:column;gap:24px;}.account-panel .ws-row>.ws-field {width:100%;}.account-actions {flex-wrap:wrap;}.account-actions [role=status] {flex-basis:100%;}.account-actions .process-btn {flex:1;height:40px;padding:0 16px;box-sizing:border-box;}.account-panel .admin-select-button {height:40px;}}
+
+.account-panel .account-number-display { margin:0; padding:16px 20px; border:0; border-radius:var(--radius-sm); background:var(--color-primary-soft); color:var(--color-primary); font-size:16px; font-weight:600; line-height:28px; letter-spacing:-.32px; overflow-wrap:anywhere; }
+
+@media (max-width: 767px) {
+  .account-panel .account-number-display { font-size: 14px; }
+}

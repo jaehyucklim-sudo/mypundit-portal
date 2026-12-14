@@ -1,0 +1,184 @@
+@charset "utf-8";
+
+/* Step2 증여신고 — Figma 133:4664 */
+
+.ws-gift-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.ws-gift-panel {
+  background: #fcfcfc;
+  border-radius: 24px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.ws-gift-panel-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding: 20px;
+}
+
+.ws-gift-section-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ws-gift-section-head .ws-section-title {
+  margin: 0;
+  font-size: 22px;
+  line-height: 36px;
+  letter-spacing: -0.44px;
+}
+
+.ws-gift-section-desc {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: -0.32px;
+  color: var(--color-text-sub);
+}
+
+.ws-gift-section-desc p {
+  margin: 0;
+}
+
+.ws-gift-notice .ws-fbar-notice-title {
+  /* Figma: 입력 시 유의사항 */
+}
+
+.ws-gift-tab-toolbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid var(--color-border, #eee);
+}
+
+.ws-gift-tab-toolbar .ws-tabs.is-simple {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  border-bottom: none;
+}
+
+.ws-gift-tab-toolbar .ws-tab-list button.ws-tab {
+  display: inline-block;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 0 0 16px;
+  margin-bottom: -1px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.32px;
+  line-height: 24px;
+  color: var(--color-text-muted);
+}
+
+.ws-gift-tab-toolbar .ws-tab-list button.ws-tab.is-active {
+  color: var(--color-primary);
+  border-bottom-color: var(--color-primary);
+}
+
+/* Figma 136:13582 — 증여 추가 (ws-tab-add white outline) */
+.ws-gift-tab-toolbar .ws-tab-add.ws-gift-add-btn {
+  flex-shrink: 0;
+  margin-bottom: 8px;
+}
+
+.ws-gift-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  width: 100%;
+}
+
+[data-ws-gift-panel]:not(.is-active) {
+  display: none;
+}
+
+.ws-gift-card {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  width: 100%;
+}
+
+.ws-gift-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.ws-gift-card-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.ws-gift-card-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 36px;
+  letter-spacing: -0.44px;
+  color: var(--color-text);
+}
+
+.ws-gift-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  border: 1px solid #eee;
+  border-radius: 500px;
+  background: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: -0.28px;
+  color: #878787;
+}
+
+.ws-gift-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.ws-gift-row-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.ws-gift-row-4 .ws-input.is-num {
+  text-align: right;
+}
+
+.ws-gift-detail-input.is-disabled {
+  color: var(--color-text-light);
+}
+
+@media (max-width:1023px) {
+  .ws-gift-row-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width:767px) {
+  .ws-gift-row-4 {
+    grid-template-columns: 1fr;
+  }
+  .ws-gift-section-desc,
+  .ws-gift-tab-toolbar .ws-tab-list button.ws-tab { font-size: 14px; }
+}

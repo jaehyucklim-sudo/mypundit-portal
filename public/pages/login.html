@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=2.0,user-scalable=yes" name="viewport"/>
+
+
+
+
+
+
+<title>로그인 — 펀딧코리아 유한회사</title>
+<link href="/external/cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet"/>
+<link href="/sub/portal/css/reset.css" rel="stylesheet"/>
+<link href="/sub/portal/css/theme.css" rel="stylesheet"/>
+<link href="/sub/portal/css/app-login.css" rel="stylesheet"/>
+</head>
+<body>
+<h1 class="blind">My Pundit 로그인</h1>
+<div class="login-page">
+<div class="login-split">
+<aside aria-label="My Pundit 소개" class="login-hero">
+<div aria-hidden="true" class="login-hero-bg">
+<img alt="" src="/sub/portal/images/app/login-hero.png"/>
+<span class="login-hero-overlay"></span>
+</div>
+<div class="login-hero-body">
+<div class="login-hero-title">
+<p>나만의 전문가,</p>
+<p>My Pundit</p>
+</div>
+<p class="login-hero-copy">
+<span>My Pundit 업무 포털</span><span class="dim">을</span><br/>
+<span class="dim">이용하기 위한 로그인이 필요합니다.</span>
+</p>
+</div>
+<div class="login-hero-foot">
+<a class="design-credit" href="https://www.website.co.kr/" rel="noopener noreferrer" target="_blank">Designed by WebSite.co.kr</a>
+<p class="copyright">© PUNDIT KOREA Co., Ltd. All Rights Reserved.</p>
+</div>
+</aside>
+<main class="login-form-wrap">
+<div class="login-form-panel">
+<h2>로그인</h2>
+<p aria-live="polite" id="p2-message" role="status"></p><form action="/sub/portal/portal_api2.php?action=login" class="login-form-block" id="login-form" method="post">
+<input name="csrf" type="hidden"/>
+<div class="login-fields">
+<div class="login-input-group">
+<div class="login-inputs">
+<label class="blind" for="login-id">이메일</label>
+<input autocomplete="username" class="login-input" id="login-id" name="login" placeholder="이메일 입력" type="text"/>
+<label class="blind" for="login-pw">비밀번호</label>
+<input autocomplete="current-password" class="login-input" id="login-pw" name="password" placeholder="비밀번호 입력" type="password" value=""/>
+</div>
+<div class="login-options">
+<label class="login-remember">
+<input name="save_id" type="checkbox" value="1"/>
+<span>이메일 저장</span>
+</label>
+<div class="login-links">
+<a href="/sub/portal/app/find-id.php">아이디 찾기</a>
+<span aria-hidden="true" class="divider"></span>
+<a href="/sub/portal/app/find-pw.php">비밀번호 찾기</a>
+</div>
+</div>
+</div>
+<button class="login-submit" type="submit">로그인</button>
+</div>
+<div class="login-help">
+<p class="login-help-title">로그인에 문제가 있으신가요?</p>
+<p class="login-help-contact">
+              Tel. 02-6925-6054 (10:00 ~ 18:00)<br/>
+              Mail. Admin@pundit.co.kr
+            </p>
+</div>
+</form>
+</div>
+</main>
+</div>
+</div>
+</body></html>

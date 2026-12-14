@@ -1,0 +1,97 @@
+@charset "utf-8";
+
+/* 내 서류함 — PAGE 7~8 · Step5 return-file · Step7 balance-table · Step1 ws-hscroll */
+
+.docs-page-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.docs-page-panel .app-section-head {
+  margin-bottom: 0;
+}
+
+.docs-fbar-hscroll {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* 8열 데이터 — Step7 balance-table + 한 줄·가로 스크롤만 보조 */
+.docs-fbar-table {
+  width: max-content;
+  min-width: 100%;
+}
+
+.docs-fbar-table thead th,
+.docs-fbar-table tbody td {
+  text-align: left;
+  white-space: nowrap;
+}
+
+.docs-fbar-table thead th:last-child,
+.docs-fbar-table tbody td:last-child {
+  text-align: left;
+}
+
+/* 신고완료 전 — 빈 상태 */
+.docs-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 200px;
+  padding: 48px 24px;
+  text-align: center;
+  background: var(--color-panel-gray);
+  border: 1px solid #eee;
+  border-radius: var(--radius-md);
+  box-sizing: border-box;
+}
+
+.docs-empty-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 30px;
+  letter-spacing: -0.36px;
+  color: var(--color-text);
+}
+
+.docs-empty-desc {
+  margin: 0;
+  max-width: 480px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  letter-spacing: -0.32px;
+  color: var(--color-text-sub);
+}
+
+.docs-sian-switch {
+  margin: 24px 0 0;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: -0.28px;
+  color: var(--color-text-sub);
+}
+
+.docs-sian-switch a {
+  color: var(--color-primary);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.docs-sian-label {
+  color: #a8a8a8;
+}
+
+@media (max-width: 767px) {
+  .docs-empty-desc { font-size: 14px; }
+}

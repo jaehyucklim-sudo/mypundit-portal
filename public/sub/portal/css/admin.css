@@ -1,0 +1,179 @@
+@charset "utf-8";
+/* Administrator main — 고객 대시보드(app.css · app-process.css) 컴포넌트·타이포 재사용 */
+.admin-page [hidden] { display: none !important; }
+.admin-portal-label { margin-top: 14px; color: var(--color-text-muted); font-size: 14px; font-weight: 500; letter-spacing: -0.28px; line-height: 16px; }
+.admin-page .is-unlinked { cursor: not-allowed; opacity: .48; }
+.admin-page a:focus-visible, .admin-page button:focus-visible, .admin-page textarea:focus-visible, .admin-page select:focus-visible, .admin-page input:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; }
+.admin-page .app-layout.is-sidebar-collapsed .admin-portal-label { display: none; }
+.admin-page .app-gnb a:nth-child(n) { order: initial; }
+
+/* Figma 68:1321 — 현황 카드 */
+.admin-overview { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; }
+.admin-stat { display: flex; align-items: center; gap: 20px; width: 100%; min-width: 0; padding: 20px; border: 0; border-radius: 24px; background: var(--color-surface); text-align: left; color: var(--color-text); font-family: inherit; cursor: pointer; box-sizing: border-box; }
+.admin-kpi-icon { display: flex; align-items: center; justify-content: center; width: 102px; height: 102px; flex-shrink: 0; border: 1px solid var(--color-border); border-radius: 500px; background: var(--color-primary-soft); box-sizing: border-box; }
+.admin-kpi-icon img { flex-shrink: 0; max-width: none; }
+.admin-kpi-copy { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.admin-kpi-title { font-size: 18px; line-height: 30px; font-weight: 600; letter-spacing: -.36px; }
+.admin-kpi-detail { display: flex; flex-direction: column; gap: 4px; }
+.admin-stat-value { font-size: 36px; line-height: 24px; font-weight: 600; letter-spacing: -.72px; }
+.admin-kpi-desc { font-size: 16px; line-height: 24px; font-weight: 400; letter-spacing: -.32px; color: var(--color-text-sub); word-break: keep-all; }
+/* Figma 68:1358 — 한 줄 검색 필터 */
+.admin-filter { display: grid; grid-template-columns: minmax(0,400fr) minmax(0,234fr) minmax(0,410fr) minmax(0,235fr) auto; gap: 12px; align-items: center; padding: 20px; }
+.admin-field { display: block; min-width: 0; }
+.admin-input, .admin-select { width: 100%; height: 60px; box-sizing: border-box; padding: 0 20px; border: 1px solid var(--color-border); border-radius: 8px; background: #fff; color: var(--color-text-form); font-family: inherit; font-size: 16px; line-height: 24px; font-weight: 400; letter-spacing: -.32px; min-width: 0; }
+.admin-input::placeholder { color: var(--color-text-form); }
+.admin-select { appearance: none; padding-right: 40px; background: #fff url("/sub/portal/images/admin/chevron.svg") no-repeat right 20px center; cursor: pointer; }
+.admin-search { position: relative; }
+.admin-search > img { position: absolute; left: 20px; top: 18px; }
+.admin-search .admin-input { padding-left: 56px; }
+.admin-reset-figma { display: flex; justify-content: center; align-items: center; gap: 12px; height: 60px; padding: 0 20px; border: 1px solid var(--color-border); border-radius: 500px; background: #fff; color: var(--color-text-form); font: 400 16px/24px Pretendard,sans-serif; letter-spacing: -.32px; cursor: pointer; white-space: nowrap; }
+.admin-reset-figma:hover { background: var(--color-primary-soft); }
+/* 리스트 */
+.admin-page a.process-btn { text-decoration: none; }
+.admin-list { scroll-margin-top: 140px; }
+.admin-list-head { display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; margin-bottom: 30px; }
+.admin-list-title { display: flex; align-items: center; gap: 14px; }
+.admin-count { color: var(--color-text-sub); font-size: 16px; letter-spacing: -0.32px; line-height: 24px; white-space: nowrap; }
+.admin-count strong { color: var(--color-primary); font-weight: 600; }
+.admin-list-actions { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.admin-link-download { padding: 0; border: 0; background: transparent; font-family: inherit; cursor: pointer; }
+.admin-page-size { width: 150px; }
+.admin-preview { font-size: 14px; font-weight: 500; color: var(--color-text-muted); letter-spacing: -0.28px; line-height: 16px; }
+
+/* 표 — Step7 balance-table 톤 */
+.admin-table-scroll { overflow-x: auto; width: 100%; border-top: 1px solid var(--color-text); background: #fff; -webkit-overflow-scrolling: touch; }
+.admin-table { width: 100%; min-width: 1420px; border-collapse: collapse; table-layout: fixed; font-size: 16px; letter-spacing: -0.32px; line-height: 24px; color: var(--color-text); }
+.admin-table th { padding: 20px; color: var(--color-text); font-weight: 600; background: #f8f8f8; border-bottom: 1px solid #ccc; border-right: 1px solid var(--color-border); text-align: left; vertical-align: middle; }
+.admin-table th:last-child { border-right: none; }
+.admin-table td { padding: 20px; border-bottom: 1px solid var(--color-border); border-right: 1px solid var(--color-border); vertical-align: middle; word-break: break-word; color: var(--color-text); }
+.admin-table td:last-child { border-right: none; text-align: center; }
+.admin-table tbody tr:last-child td { border-bottom: none; }
+.admin-table td:nth-child(2), .admin-table td:nth-child(3) { white-space: nowrap; }
+.admin-table tbody tr:hover { background: var(--color-primary-soft); }
+.admin-table .admin-table-btn { white-space: nowrap; text-decoration: none; }
+.admin-table .admin-table-btn.is-unlinked { opacity: 1; cursor: not-allowed; }
+.admin-name { font-weight: 600; }
+.admin-table td:first-child .admin-subline { white-space: nowrap; }
+.admin-subline { display: block; margin-top: 4px; color: var(--color-text-muted); font-size: 13px; font-weight: 500; letter-spacing: -0.26px; line-height: 16px; }
+.admin-sort { background: transparent; border: 0; color: inherit; font: inherit; font-weight: 600; padding: 0; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; }
+.admin-sort span { color: var(--color-primary); }
+.admin-stage { display: inline-flex; align-items: center; padding: 6px 10px; border-radius: 500px; background: var(--color-primary-soft); color: var(--color-primary); font-size: 14px; font-weight: 500; letter-spacing: -0.28px; line-height: 16px; max-width: 100%; }
+.admin-stage > span { word-break: keep-all; }
+.admin-stage.is-complete { background: var(--color-panel-gray); color: var(--color-text-sub); }
+.admin-memo { width: 100%; min-height: 60px; resize: vertical; padding: 10px 16px; border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: #fff; color: var(--color-text); font: inherit; font-size: 16px; letter-spacing: -0.32px; line-height: 24px; box-sizing: border-box; }
+.admin-memo:focus { border-color: var(--color-primary); outline: none; }
+.admin-memo-help { display: block; margin-top: 4px; font-size: 13px; font-weight: 500; color: var(--color-text-muted); letter-spacing: -0.26px; line-height: 16px; }
+.admin-updated { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.admin-empty { padding: 60px 20px; text-align: center; font-size: 16px; letter-spacing: -0.32px; line-height: 24px; color: var(--color-text-sub); }
+.admin-empty strong { display: block; margin-bottom: 10px; font-size: 18px; font-weight: 600; letter-spacing: -0.36px; line-height: 30px; color: var(--color-text); }
+.admin-list-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; padding-top: 24px; }
+.admin-result { color: var(--color-text-sub); font-size: 14px; letter-spacing: -0.28px; line-height: 16px; }
+.admin-pagination { display: flex; gap: 6px; }
+.admin-pagination button { min-width: 40px; height: 40px; padding: 0 12px; border: 0; border-radius: 500px; background: transparent; font: inherit; font-size: 16px; letter-spacing: -0.32px; color: var(--color-text-sub); cursor: pointer; }
+.admin-pagination button[aria-current="page"] { background: var(--color-primary); color: #fff; font-weight: 600; }
+.admin-pagination button:disabled { opacity: .35; cursor: default; }
+.admin-live { min-height: 16px; margin-top: 12px; color: var(--color-primary); font-size: 13px; font-weight: 500; letter-spacing: -0.26px; line-height: 16px; }
+
+/* 동일한 60px 입력과 고객 선택목록의 펼침·선택·포커스 상태 */
+.admin-select-button { display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; background-image: none; padding-right: 20px; }
+.admin-select-button > img { flex-shrink: 0; width: auto; }
+.admin-select-button .val { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.admin-page .admin-filter-reset:hover { background: #dfdfdf; }
+.admin-page .admin-link-download:hover { color: var(--color-primary); }
+.admin-stage { gap: 6px; line-height: 20px; }
+.admin-sort { white-space: nowrap; }
+.admin-page .admin-memo:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+
+@media (max-width:1400px) {
+ .admin-filter { grid-template-columns: repeat(3,minmax(0,1fr)); }
+ .admin-filter .admin-search { grid-column: span 2; }
+ .admin-reset-figma { justify-self: end; }
+}
+@media (max-width:1023px) {
+  .admin-overview { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width:1023px) { .admin-list { scroll-margin-top: 20px; } }
+@media (max-width:767px) {
+  .admin-page .app-content { padding: 20px 16px; }
+  .admin-filter { grid-template-columns: 1fr 1fr; padding: 20px 16px; }
+  .admin-reset-figma { grid-column: 2; grid-row: 3; }
+  .admin-list-actions { width: 100%; }
+  .admin-preview { margin-right: auto; }
+  .admin-list-footer { justify-content: center; }
+}
+
+@media (max-width:767px) { .admin-filter .admin-select-button { padding: 0 12px; gap: 8px; } }
+
+/* 고객 표/다운로드 버튼 공통 스타일 사용, 긴 단계명 한 줄 확보 */
+.admin-stage { white-space:nowrap; }
+.admin-export-btn { display:inline-flex; align-items:center; gap:8px; white-space:nowrap; }
+.admin-export-btn img { width:16px; height:16px; }
+.admin-table .admin-table-btn { display:inline-flex; align-items:center; justify-content:center; }
+
+
+/* Figma 68:1380 — 고객리스트 제목 영역 */
+.admin-list-head { align-items:flex-end; }
+.admin-list-title { flex-direction:column; align-items:flex-start; gap:6px; }
+.admin-count strong { color:inherit; font-weight:400; }
+.admin-heading-download { display:inline-flex; align-items:center; gap:4px; padding:0; border:0; border-radius:8px; background:transparent; color:var(--color-text-form); font:500 16px/24px Pretendard,sans-serif; letter-spacing:-.32px; white-space:nowrap; cursor:pointer; }
+.admin-heading-download img { transform:scaleY(-1); max-width:none; }
+.admin-heading-download:hover { color:var(--color-primary); }
+@media(max-width:767px) { .admin-list-actions { width:auto; } }
+
+/* 폭이 충분할 때 바를 숨겨도 공유 스크롤의 너비 측정은 유지 */
+.admin-list .ws-hscroll-track[hidden] { display:flex !important; height:0; visibility:hidden; }
+
+.admin-list-footer { justify-content:flex-end; }
+@media(max-width:767px) { .admin-list-footer { justify-content:center; } }
+
+/* 고객용 보조문구14px 및 표 본문16px 체계 */
+.admin-customers-page .admin-subline,.admin-customers-page .admin-memo-help { font-size:14px; line-height:20px; letter-spacing:-.28px; }
+.admin-customers-page .admin-memo { min-height:88px; }
+
+/* Keep previous dashboard card/filter markup readable if an older HTML copy is opened. */
+.admin-stat-icon { display:flex; align-items:center; justify-content:center; width:102px; height:102px; flex-shrink:0; border:1px solid var(--color-border); border-radius:50%; background:var(--color-primary-soft); box-sizing:border-box; }
+.admin-stat-icon img { width:32px; height:32px; object-fit:contain; }
+.admin-stat-icon + span { display:flex; flex-direction:column; min-width:0; gap:4px; }
+.admin-stat-label { display:block; margin-bottom:16px; font-size:18px; line-height:30px; font-weight:600; letter-spacing:-.36px; }
+.admin-stat-icon + span .admin-stat-value { display:block; }
+.admin-stat-icon + span .admin-stat-value small { margin-left:4px; font-size:16px; font-weight:400; }
+.admin-stat-desc { display:block; font-size:16px; line-height:24px; color:var(--color-text-sub); letter-spacing:-.32px; word-break:keep-all; }
+.admin-filter > label.admin-field { font-size:0; line-height:0; }
+.admin-filter > label.admin-field .admin-search { display:block; }
+.admin-filter > label.admin-field .admin-search svg { position:absolute; left:20px; top:18px; width:24px; height:24px; color:var(--color-text-form); pointer-events:none; }
+.admin-filter > .admin-reset { display:flex; align-items:center; justify-content:center; height:60px; padding:0 20px; border:1px solid var(--color-border); border-radius:500px; background:#fff; color:var(--color-text-form); font:400 16px/24px Pretendard,sans-serif; white-space:nowrap; cursor:pointer; }
+@media(max-width:1023px) { .admin-stat:has(.admin-stat-icon) { gap:12px; } .admin-stat-icon { width:64px; height:64px; } .admin-stat-value { font-size: 30px; } .admin-kpi-icon { width: 72px; height: 72px; } }
+@media (max-width: 767px) {
+  .admin-overview { gap: 12px; }
+  .admin-stat-value { font-size: 22px; }
+  .admin-kpi-title,
+  .admin-stat-label { font-size: 14px; }
+  .admin-kpi-icon,
+  .admin-stat-icon { width: 56px; height: 56px; }
+  .admin-filter { grid-template-columns: 1fr; }
+  .admin-filter .admin-search { grid-column: auto; }
+  .admin-reset-figma { grid-column: auto; grid-row: auto; justify-self: stretch; }
+  .admin-heading-download { min-height: 32px; }
+  .admin-input,
+  .admin-select,
+  .admin-select-button,
+  .admin-reset-figma,
+  .admin-filter .admin-reset { height: 40px; padding: 0 16px; box-sizing: border-box; }
+  .admin-table { font-size: 14px; }
+  .admin-table th,
+  .admin-table td { padding: 12px 10px; }
+  .admin-kpi-desc,
+  .admin-input,
+  .admin-select,
+  .admin-reset-figma,
+  .admin-count,
+  .admin-memo,
+  .admin-empty,
+  .admin-pagination button,
+  .admin-heading-download,
+  .admin-stat-icon span .admin-stat-value small,
+  .admin-stat-desc,
+  .admin-filter .admin-reset { font-size: 14px; }
+  .admin-search img { top: 8px; left: 16px; width: 24px; height: 24px; }
+  .admin-search .admin-input { height: 40px; padding: 0 16px 0 44px; }
+}

@@ -1,0 +1,128 @@
+@charset "utf-8";
+
+/* Step4 담당자 검토 및 신고서 작성 — 고객 대기·안내 */
+
+.review-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+}
+
+.review-wait-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 20px;
+  background: #fcfcfc;
+  border-radius: 24px;
+  box-sizing: border-box;
+}
+
+.review-wait-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.review-wait-head .app-section-desc {
+  line-height: 22px;
+}
+
+.review-wait-head .app-section-desc + .app-section-desc {
+  margin-top: 2px;
+}
+
+.review-info-box {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 16px 20px;
+  background: #fff;
+  border: 1px solid var(--color-border, #eee);
+  border-radius: 16px;
+  box-sizing: border-box;
+}
+
+.review-info-icon {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  margin-top: 2px;
+}
+
+.review-info-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+/* Step2 ws-guide-text h3 / p 와 동일 */
+.review-info-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 30px;
+  letter-spacing: -0.36px;
+  color: var(--color-text);
+}
+
+.review-info-text {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 16px;
+  letter-spacing: -0.28px;
+  color: var(--color-text-sub);
+}
+
+.review-return-history h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.review-return-history details {
+  border-top: 1px solid var(--color-border);
+}
+
+.review-return-history summary {
+  display: flex;
+  gap: 16px;
+  align-items: baseline;
+  padding: 14px 0;
+  cursor: pointer;
+}
+
+.review-return-history summary time {
+  flex: 0 0 auto;
+  color: var(--color-text-sub);
+}
+
+.review-return-history summary span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.review-return-history details p {
+  margin: 0 0 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.review-return-history .app-link-btn {
+  display: inline-flex;
+  margin: 0 0 14px;
+}
+
+.review-return-history .review-complete {
+  display: flex;
+  justify-content: flex-end;
+  margin: 8px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-border);
+}
+

@@ -1,0 +1,18 @@
+@charset "utf-8";
+/* Settings content only. */
+.basic-info-panel .settings-staff th:nth-child(2) {width:180px;}
+.basic-info-panel .settings-staff {min-width:660px;}
+.basic-info-panel .settings-years {min-width:400px;}
+.basic-info-panel .settings-add {display:flex;align-items:center;gap:12px;margin:0 0 24px;}
+.basic-info-panel .settings-add .work-input {width:140px;max-width:100%;flex:0 0 140px;}
+.basic-info-panel .settings-add label {white-space:nowrap;font-size:16px;}
+.basic-info-panel .settings-note {font-size:14px;color:var(--color-text-sub);line-height:22px;}
+@media(max-width:767px){.basic-info-panel .settings-add {flex-wrap:wrap;}.basic-info-panel .settings-add label {width:100%;}.basic-info-panel .settings-add .work-input {flex:0 1 140px;min-width:0;}}
+
+.settings-transfer {margin-top:24px;padding:24px;border:1px solid var(--color-border);border-radius:16px;background:#f8f8f8;}
+.settings-transfer h4 {font-size:18px;font-weight:600;line-height:28px;margin-bottom:12px;}
+.settings-transfer label {display:block;font-size:16px;margin:20px 0 12px;}
+.settings-transfer .admin-select-button {width:260px;max-width:100%;height:50px;}
+.settings-transfer select[hidden] {display:none;}
+.settings-transfer-actions {display:flex;justify-content:flex-end;gap:12px;margin-top:24px;flex-wrap:wrap;}
+@media(max-width:767px){.settings-transfer {padding:16px;}.settings-transfer .admin-select-button {height:40px;}.settings-transfer-actions .process-btn {width:100%;height:40px;padding:0 16px;box-sizing:border-box;}.basic-info-panel .settings-add label,.settings-transfer label {font-size:14px;}}

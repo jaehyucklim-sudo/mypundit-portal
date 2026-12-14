@@ -1,0 +1,199 @@
+@charset "utf-8";
+
+/* Step5 신고서 확인 — PDF 5단계 · Step3 파일 목록 타이포 정렬 */
+
+.return-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.return-guide-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 20px;
+  background: var(--color-panel-gray);
+  border-radius: var(--radius-md);
+  box-sizing: border-box;
+}
+
+.return-guide-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 30px;
+  letter-spacing: -0.36px;
+  color: var(--color-text);
+}
+
+.return-guide-text {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 16px;
+  letter-spacing: -0.28px;
+  color: var(--color-text-sub);
+}
+
+.return-guide-text.return-guide-fixed {
+  margin-top: 12px;
+  padding: 12px 14px;
+  background: #fff;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 22px;
+  letter-spacing: -0.28px;
+  color: var(--color-text);
+  box-sizing: border-box;
+}
+
+.return-file-block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.return-file-head {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 30px;
+  letter-spacing: -0.36px;
+  color: var(--color-text);
+}
+
+.return-file-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.return-file-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.return-file-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+.return-file-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.return-file-type {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background: var(--color-primary-soft);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.24px;
+  color: var(--color-primary);
+}
+
+.return-file-name {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: -0.32px;
+  color: var(--color-text);
+  word-break: break-all;
+}
+
+.return-file-row.is-current { background:var(--color-primary-bg); border-color:var(--color-primary); box-shadow:inset 3px 0 0 var(--color-primary); }
+.return-file-row.is-current .return-file-name { color:var(--color-primary); font-weight:600; }
+
+.return-download-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  background: #e7e7e7;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: -0.28px;
+  color: var(--color-text-sub);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.return-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 4px;
+}
+
+.return-actions a.process-btn {
+  text-decoration: none;
+}
+
+/* 확인 팝업 — PDF 재확인 문구 */
+.return-confirm-dialog {
+  width: min(440px, calc(100vw - 32px));
+  max-width: 100%;
+  padding: 0;
+  border: none;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 26, 59, 0.12);
+  font-family: Pretendard, sans-serif;
+}
+
+.return-confirm-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.return-confirm-inner {
+  padding: 28px 24px 24px;
+  box-sizing: border-box;
+}
+
+.return-confirm-message {
+  margin: 0 0 24px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: -0.32px;
+  color: var(--color-text);
+  text-align: center;
+}
+
+.return-confirm-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.return-confirm-actions .process-btn {
+  min-width: 100px;
+  padding: 14px 24px;
+}
+
+@media (max-width: 767px) {
+  .return-confirm-actions .process-btn { height: 40px; padding: 0 16px; box-sizing: border-box; line-height: 1.2; }
+  .return-file-name,
+  .return-confirm-message { font-size: 14px; }
+}

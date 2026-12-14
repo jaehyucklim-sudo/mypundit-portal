@@ -1,0 +1,648 @@
+@charset "utf-8";
+
+.app-step[data-href] {
+  cursor: pointer;
+}
+
+.app-step[data-href].is-pending {
+  cursor: pointer;
+}
+
+/* Step 1 — sub_01진행단계_01Step1 (133:2896) */
+
+/* 진행사항 패널 ↔ Step pill bar — .app-stack gap 24px (Step2~4 전용 stack 클래스도 동일) */
+.app-stack.ws-stack-gap40,
+.app-stack.upload-stack,
+.app-stack.review-stack,
+.app-stack.balance-stack {
+  gap: 24px;
+}
+
+.app-process-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.app-process-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.app-step-pill {
+  display: inline-flex;
+  padding: 6px 10px;
+  border-radius: 500px;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.28px;
+  line-height: 16px;
+}
+
+.app-process-bar-title {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.36px;
+  line-height: 30px;
+}
+
+/* Stepper — Step1 화면: 1만 active (대시보드 done/active 패턴과 다름) */
+.app-step.is-active-only {
+  background: var(--color-primary);
+  color: #fff;
+  cursor: default;
+}
+
+.app-step.is-active-only .app-step-num,
+.app-step.is-active-only .app-step-num .label,
+.app-step.is-active-only .app-step-num span {
+  color: #fff;
+}
+
+.app-step.is-active-only .app-step-label {
+  color: #fcfcfc;
+}
+
+/* Figma 133:3074 · 133:3079 — VAT/Grand total 좌측 세로 구분선 없음 */
+.quote-table tfoot .col-span-filler {
+  border-right: none;
+  background: var(--color-surface);
+  padding: 0;
+}
+
+/* 견적 테이블 */
+.quote-table-hscroll {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  min-width: 0;
+}
+
+.quote-table-wrap {
+  border-top: 1px solid var(--color-text);
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.quote-table {
+  width: 100%;
+  min-width: 900px;
+  border-collapse: collapse;
+  font-size: 16px;
+  letter-spacing: -0.32px;
+}
+
+.quote-table thead th {
+  background: #f8f8f8;
+  border-bottom: 1px solid #ccc;
+  border-right: 1px solid var(--color-border);
+  padding: 20px;
+  font-weight: 600;
+  color: var(--color-text);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.quote-table thead th:last-child {
+  border-right: none;
+}
+
+.quote-table thead .col-no,
+.quote-table tbody .col-no {
+  width: 70px;
+  text-align: center;
+}
+
+.quote-table thead .col-qty,
+.quote-table tbody .col-qty {
+  width: 70px;
+  text-align: center;
+}
+
+.quote-table thead .col-fee,
+.quote-table thead .col-amt,
+.quote-table tbody .col-fee,
+.quote-table tbody .col-amt {
+  width: 240px;
+  text-align: right;
+}
+
+.quote-table tbody td {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  border-right: 1px solid var(--color-border);
+  padding: 20px;
+  vertical-align: middle;
+}
+
+.quote-table tbody td:last-child {
+  border-right: none;
+}
+
+.quote-table tbody .col-no {
+  color: var(--color-text-sub);
+  font-weight: 500;
+}
+
+.quote-table tbody .col-service {
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.quote-table tbody .col-scope {
+  color: var(--color-text-sub);
+  font-weight: 400;
+}
+
+.quote-table tbody .col-fee,
+.quote-table tbody .col-amt {
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.quote-table tfoot td {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  border-right: none;
+  padding: 20px;
+  text-align: right;
+  font-weight: 500;
+}
+
+.quote-table tfoot .label-cell {
+  color: var(--color-text-sub);
+  font-weight: 400;
+}
+
+.quote-table tfoot tr:last-child td {
+  border-bottom: none;
+}
+
+.quote-summary-row {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+
+.quote-summary-card {
+  flex: 1;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 104px;
+  box-sizing: border-box;
+}
+
+.quote-summary-card .label {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  letter-spacing: -0.32px;
+  line-height: 24px;
+}
+
+.quote-summary-card .value {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 36px;
+  color: #121212;
+}
+
+.quote-summary-card.is-deposit .value {
+  color: var(--color-primary);
+}
+
+.quote-notice {
+  background: var(--color-primary-soft);
+  border-radius: 12px;
+  padding: 24px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.quote-notice-title {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--color-primary);
+  letter-spacing: -0.32px;
+  line-height: 24px;
+  margin-bottom: 24px;
+}
+
+.quote-notice-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 24px;
+}
+
+.quote-notice-cols > div {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.quote-notice-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+  margin: 0;
+  font-size: 15px;
+  line-height: 16px;
+  letter-spacing: -0.3px;
+}
+
+.quote-notice-item .num {
+  flex: 0 0 30px;
+  color: var(--color-text-light);
+  font-weight: 500;
+}
+
+.quote-notice-item .txt {
+  color: var(--color-text-form);
+  font-weight: 400;
+}
+
+.process-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.process-panel-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.process-kv {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.32px;
+  line-height: 24px;
+}
+
+.process-kv-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.process-kv-row dt {
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.process-kv-row dd {
+  color: var(--color-text);
+  font-weight: 500;
+  margin: 0;
+  text-align: right;
+}
+
+.process-agree-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.process-agree-label {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: -0.32px;
+}
+
+.process-agree-label .req {
+  color: var(--color-primary-light);
+  font-weight: 500;
+}
+
+.process-radio-group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.process-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--color-text-sub);
+  letter-spacing: -0.48px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.process-radio.is-checked {
+  color: var(--color-text);
+}
+
+.process-radio:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.process-radio-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid #ddd;
+  background: #fff;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.process-radio.is-checked .process-radio-dot {
+  border-color: var(--color-primary);
+}
+
+.process-radio.is-checked .process-radio-dot::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+
+.process-proof-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: center;
+}
+
+.process-panel-proof {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 0;
+  min-height: 0;
+  height: auto;
+}
+
+.process-panel-proof .app-section-head.compact {
+  margin-bottom: 0;
+}
+
+.process-panel-proof .process-proof-options {
+  margin-top: 16px;
+}
+
+.process-proof-followup-slot {
+  width: 100%;
+  margin-top: 24px;
+  box-sizing: border-box;
+  /* 세금계산서 followup 높이 — JS(app-process.js)가 측정값으로 갱신 */
+  min-height: 186px;
+}
+
+.process-proof-followup[hidden],
+.process-proof-followup-tax[hidden] {
+  display: none !important;
+}
+
+.process-proof-followup-tax {
+  display: block;
+}
+
+/* 현금영수증 process-input 과 동일 — 세금계산서는 이메일 1줄 */
+.process-proof-info {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: #fff;
+}
+
+.process-proof-info--row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  height: 60px;
+  padding: 0 20px;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: -0.32px;
+}
+
+.process-proof-info-key {
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.process-proof-info-mail {
+  color: var(--color-text-form);
+  font-weight: 400;
+  text-decoration: none;
+}
+
+.process-proof-tax-note {
+  margin: 12px 0 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 22px;
+  letter-spacing: -0.28px;
+  color: var(--color-text-sub);
+}
+
+/* 증빙 라디오와 동일 타이포·간격 */
+.process-proof-check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  min-height: 24px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: -0.48px;
+  color: var(--color-text-sub);
+  user-select: none;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.process-proof-check:has(.process-proof-check-input:checked) {
+  color: var(--color-text);
+}
+
+.process-proof-check-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.process-proof-check-box {
+  position: relative;
+  display: block;
+  width: 18px;
+  height: 18px;
+  border: 1px solid #ddd;
+  border-radius: 2px;
+  background: #fff;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.process-proof-check-input:checked + .process-proof-check-box {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+}
+
+.process-proof-check-input:checked + .process-proof-check-box::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 2px;
+  width: 5px;
+  height: 9px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  box-sizing: border-box;
+}
+
+.process-proof-check-input:focus-visible + .process-proof-check-box {
+  box-shadow: 0 0 0 2px var(--color-primary);
+}
+
+.process-proof-check-label {
+  flex: 1;
+  min-width: 0;
+}
+
+.process-field-label {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--color-text-sub);
+  letter-spacing: -0.32px;
+  line-height: 24px;
+  margin-bottom: 12px;
+}
+
+.process-input {
+  width: 100%;
+  height: 60px;
+  padding: 0 20px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  font-family: inherit;
+  font-size: 16px;
+  color: var(--color-text);
+  letter-spacing: -0.32px;
+  box-sizing: border-box;
+}
+
+.process-input::placeholder {
+  color: var(--color-text-light);
+}
+
+.process-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 20px 0 0;
+}
+
+.process-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 30px;
+  border-radius: 500px;
+  border: none;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.32px;
+  line-height: 24px;
+  cursor: pointer;
+}
+
+.process-btn-primary {
+  background: #121212;
+  color: #fff;
+}
+
+.process-btn-secondary {
+  background: #e7e7e7;
+  color: var(--color-text-sub);
+}
+
+.process-panel-fill {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100%;
+  height: 100%;
+}
+
+@media (max-width:1023px) {
+  .quote-notice-cols,
+  .process-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .quote-summary-row {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 767px) {
+  .quote-table { font-size: 14px; }
+  .quote-table thead th,
+  .quote-table tbody td,
+  .quote-table tfoot td { padding: 12px 10px; }
+  .process-btn,
+  .ws-submit-dialog-actions .process-btn,
+  .return-confirm-actions .process-btn,
+  .detail-task .process-btn { height: 40px; min-height: 0; padding: 0 16px; box-sizing: border-box; line-height: 1.2; }
+  .process-input,
+  .process-proof-info--row { height: 40px; padding: 0 16px; font-size: 14px; }
+  .quote-summary-card .label,
+  .quote-notice-title,
+  .process-kv,
+  .process-agree-label,
+  .process-radio,
+  .process-proof-check,
+  .process-field-label,
+  .process-btn { font-size: 14px; }
+}

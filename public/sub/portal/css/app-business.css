@@ -1,0 +1,67 @@
+/* Business worksheet uses the existing worksheet and rental components. */
+.biz-main .biz-panel { display:flex; flex-direction:column; gap:40px; }
+.biz-main [hidden] { display:none !important; }
+.biz-main .biz-box { min-width:0; }
+.biz-main .biz-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; align-items:start; }
+.biz-main .biz-grid .ws-field { min-width:0; }
+.biz-main .biz-grid > .biz-box, .biz-main .biz-cost-column > .biz-box { padding:24px; border:1px solid var(--color-border); border-radius:16px; background:#fff; }
+.biz-main .biz-head { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+.biz-main h4 { margin:0; font-size:22px; font-weight:600; line-height:36px; letter-spacing:-.44px; color:var(--color-text); }
+.biz-main .biz-radios { font-size:16px; color:var(--color-text-form); }
+.biz-main .ws-rental-radio-card { position:relative; min-width:0; }
+.biz-main .ws-rental-radio-card input[type=radio] { position:absolute; width:1px; height:1px; opacity:0; }
+.biz-main .ws-rental-radio-card:has(input:checked) { box-shadow:inset 0 0 0 1px var(--color-primary); }
+.biz-main .ws-rental-radio-card:has(input:focus-visible) { outline:2px solid var(--color-primary); outline-offset:2px; }
+.biz-main .ws-rental-radio-card:has(input:checked) .ws-rental-radio-dot { border-color:var(--color-primary); display:flex; align-items:center; justify-content:center; }
+.biz-main .ws-rental-radio-card:has(input:checked) .ws-rental-radio-dot::after { content:''; width:8px; height:8px; border-radius:50%; background:var(--color-primary); }
+.biz-main .ws-rental-radio-title { margin:0; }
+.biz-main .biz-extra-row { display:grid; grid-template-columns:minmax(0,1fr) minmax(100px,.45fr) auto; gap:8px; margin-top:16px; align-items:center; }
+.biz-main .biz-extra-row input[inputmode=decimal] { text-align:right; }
+.biz-main [data-cars] { display:flex; flex-direction:column; gap:40px; }
+.biz-main [data-delete-car] { align-self:flex-end; }
+.biz-main .ws-rental-line { min-width:0; }
+.biz-main .ws-rental-line-label.is-wide { width:160px; max-width:45%; }
+.biz-main .biz-unit { width:120px; margin-left:12px; }
+.biz-main [data-business-tabs] { flex-wrap:wrap; }
+.biz-main .biz-box > .ws-select { max-width:240px; }
+@media(max-width:1023px) { .biz-main .biz-grid { grid-template-columns:1fr; } }
+@media(max-width:767px) { .biz-main .biz-extra-row { grid-template-columns:minmax(0,1fr) auto; } .biz-main .biz-extra-row input:first-child { grid-column:1/-1; } .biz-main .ws-rental-radio-card { flex-basis:100%; } .biz-main .biz-grid > .biz-box, .biz-main .biz-cost-column > .biz-box { padding:20px; } }
+.biz-main .biz-unit-wrap { display:flex; align-items:center; gap:12px; }
+.biz-main .biz-unit-wrap .ws-label { margin:0; }
+.biz-main .biz-unit-wrap .biz-unit { margin:0; width:120px; flex:0 0 120px; }
+.biz-main .biz-file-row { display:flex; flex-wrap:wrap; align-items:center; gap:12px; }
+.biz-main .biz-file-button { position:relative; overflow:hidden; flex-shrink:0; }
+.biz-main .biz-file-button input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; }
+.biz-main .biz-file-button:focus-within { outline:2px solid var(--color-primary); outline-offset:2px; }
+.biz-main [data-business-files] { overflow-wrap:anywhere; min-width:0; }
+
+.biz-main .biz-currency-row { display:flex; align-items:center; flex-wrap:wrap; gap:16px 24px; }
+.biz-main .biz-currency-row > .ws-select { flex:0 0 240px; max-width:100%; }
+.biz-main .biz-currency-row > .app-section-desc { flex:1 1 320px; margin:0; }
+.biz-main .biz-radio-copy { display:flex; flex-direction:column; gap:8px; }
+@media(max-width:767px) { .biz-main .biz-currency-row { flex-direction:column; align-items:flex-start; } .biz-main .biz-currency-row > .ws-select { flex:none; width:240px; } .biz-main .biz-currency-row > .app-section-desc { flex:none; } }
+
+/* Income and summary share the left column, with cost of goods on the right. */
+.biz-main .biz-income-layout { grid-template-areas:"income cost" "summary cost"; row-gap:24px; }
+.biz-main .biz-income-panel { grid-area:income; }
+.biz-main .biz-cost-column { grid-area:cost; display:flex; flex-direction:column; gap:24px; min-width:0; }
+.biz-main .biz-cost-column > .app-notice-box { flex:initial; }
+.biz-main .biz-summary-panel { grid-area:summary; }
+.biz-main .biz-summary-lines { display:flex; flex-direction:column; gap:16px; }
+@media(max-width:1023px){.biz-main .biz-income-layout{grid-template-areas:"income" "summary" "cost";}}
+
+/* Match the cost box to the complete income + summary column. */
+@media(min-width:1024px){
+ .biz-main .biz-income-layout { align-items:stretch; }
+ .biz-main .biz-cost-column { align-self:stretch; }
+ .biz-main .biz-cost-column > .biz-cost-panel { flex:1; }
+}
+
+/* Vehicle fields already have their own input borders. */
+.biz-main [data-cars] .ws-rental-line { border-bottom:0; }
+
+.biz-main .biz-expense-section .ws-rental-line { border-bottom:0; }
+
+@media (max-width: 767px) {
+  .biz-main .biz-radios { font-size: 14px; }
+}

@@ -1,0 +1,117 @@
+@charset "utf-8";
+
+/* Step7 잔금 납부 — Step1 quote-table · process-kv 톤 */
+
+.balance-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.balance-head-desc + .balance-head-desc {
+  margin-top: 2px;
+  line-height: 22px;
+}
+
+.balance-head-desc {
+  line-height: 22px;
+}
+
+.balance-block-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 30px;
+  letter-spacing: -0.36px;
+  color: var(--color-text);
+}
+
+.balance-table-wrap {
+  border-top: 1px solid var(--color-text);
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.balance-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+  letter-spacing: -0.32px;
+}
+
+.balance-table thead th {
+  background: #f8f8f8;
+  border-bottom: 1px solid #ccc;
+  border-right: 1px solid var(--color-border);
+  padding: 20px;
+  font-weight: 600;
+  color: var(--color-text);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.balance-table thead th:last-child {
+  border-right: none;
+  text-align: right;
+}
+
+.balance-table tbody td {
+  border-bottom: 1px solid var(--color-border);
+  border-right: 1px solid var(--color-border);
+  padding: 20px;
+  color: var(--color-text);
+  vertical-align: middle;
+}
+
+.balance-table tbody td:last-child {
+  border-right: none;
+  text-align: right;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.balance-table tbody tr.is-adjust-plus td:last-child {
+  color: var(--color-primary);
+}
+
+.balance-table tbody tr.is-adjust-minus td:last-child {
+  color: var(--color-text-sub);
+}
+
+.balance-table tfoot td {
+  border-bottom: 1px solid var(--color-border);
+  padding: 20px;
+  background: #f8f8f8;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.balance-table tfoot td:last-child {
+  text-align: right;
+  font-size: 18px;
+}
+
+.balance-table tfoot .col-label {
+  border-right: 1px solid var(--color-border);
+}
+
+.balance-pay-block {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 4px;
+}
+
+.balance-quote-panel { display:flex; flex-direction:column; gap:24px; min-width:0; }
+.balance-quote-panel .quote-table-wrap { overflow-x:auto; }
+.balance-quote-panel .balance-quote-table { min-width:1120px; }
+.balance-quote-panel .balance-quote-table th:nth-child(3) { min-width:200px; }
+.balance-quote-panel .balance-quote-table th:nth-child(n+5) { min-width:130px; }
+.balance-quote-panel .quote-table td.quote-increase { color:#c83535; font-weight:600; }
+.balance-quote-panel .quote-table td.quote-decrease { color:#004da8; font-weight:600; }
+.balance-quote-panel .quote-summary { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.balance-quote-panel tfoot td { text-align:right; }
+@media(max-width:767px) { .balance-quote-panel .quote-summary { grid-template-columns:1fr; } .balance-table { font-size:14px; } .balance-table thead th, .balance-table tbody td, .balance-table tfoot td { padding:12px 10px; } }

@@ -1,0 +1,360 @@
+@charset "utf-8";
+
+/* Step2 PFIC SDOP/SFOP — Figma 133:4912 */
+
+.ws-pfic-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.ws-pfic-main .ws-form-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.ws-pfic-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.ws-pfic-title-row .ws-pfic-intro {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ws-pfic-title-row .ws-section-title {
+  margin: 0;
+  font-size: 22px;
+  line-height: 36px;
+  letter-spacing: -0.44px;
+}
+
+.ws-pfic-desc {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: -0.32px;
+  color: var(--color-text-sub);
+}
+
+.ws-pfic-desc p {
+  margin: 0;
+}
+
+.ws-pfic-excel-upload {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: -0.32px;
+  color: var(--color-text);
+}
+
+.ws-pfic-excel-upload img {
+  width: 20px;
+  height: 20px;
+}
+
+.ws-pfic-tab-toolbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid var(--color-border, #eee);
+}
+
+.ws-pfic-tab-toolbar .ws-tabs.is-simple {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  border-bottom: none;
+}
+
+.ws-pfic-template-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  margin-bottom: 8px;
+  padding: 8px 12px;
+  border: 1px solid #dfdfdf;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: -0.28px;
+  color: var(--color-text-sub);
+}
+
+.ws-pfic-template-btn img {
+  width: 16px;
+  height: 16px;
+}
+
+.ws-pfic-excel-hint {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: -0.32px;
+  color: var(--color-text-sub);
+}
+
+/* Template download and Excel upload stacked beside the member tabs. */
+.ws-pfic-excel-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  max-width: 100%;
+  margin-bottom: 16px;
+}
+
+.ws-pfic-excel-actions .ws-pfic-template-btn {
+  margin: 0;
+  width: 100%;
+  min-height: 34px;
+  justify-content: flex-start;
+  box-sizing: border-box;
+}
+
+.ws-pfic-file-name {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-text-sub);
+  overflow-wrap: anywhere;
+  max-width: 280px;
+}
+
+.ws-pfic-file-name:empty {
+  display: none;
+}
+
+@media (max-width:767px) {
+  .ws-pfic-tab-toolbar {
+    flex-wrap: wrap;
+  }
+
+  .ws-pfic-excel-actions {
+    width: 100%;
+    align-items: flex-start;
+  }
+
+  .ws-pfic-excel-actions .ws-pfic-template-btn {
+    max-width: 100%;
+    text-align: left;
+  }
+}
+
+.ws-pfic-year-block {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+}
+
+.ws-pfic-year-block.is-regular {
+  gap: 0;
+}
+
+.ws-pfic-year-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+}
+
+.ws-pfic-year-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 500px;
+  background: #e7e7e7;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: -0.32px;
+  color: var(--color-text-sub);
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.ws-pfic-year-chip.is-active {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.ws-pfic-table-block {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ws-pfic-table-scroll {
+  border-top: 1px solid #2c2c2c;
+}
+
+.ws-pfic-table {
+  width: max-content;
+  min-width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.ws-pfic-table th,
+.ws-pfic-table td {
+  border-bottom: 1px solid #eee;
+  vertical-align: middle;
+  box-sizing: border-box;
+}
+
+.ws-pfic-table thead th {
+  background: #f8f8f8;
+  padding: 12px 8px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: -0.26px;
+  color: var(--color-text);
+  text-align: center;
+  border-bottom-color: #ccc;
+}
+
+.ws-pfic-table thead .sub-en {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 14px;
+  letter-spacing: -0.24px;
+  color: var(--color-text-light);
+}
+
+.ws-pfic-table .col-check {
+  width: 70px;
+  min-width: 70px;
+}
+
+.ws-pfic-table .col-data {
+  width: 208px;
+  min-width: 208px;
+}
+
+.ws-pfic-table tbody td {
+  padding: 4px;
+  background: #fff;
+}
+
+.ws-pfic-table tbody td.col-check {
+  text-align: center;
+  padding: 12px 8px;
+}
+
+.ws-pfic-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.ws-pfic-check input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.ws-pfic-check .ws-check-box {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border: 1px solid #ddd;
+  background: #fff;
+  box-sizing: border-box;
+}
+
+.ws-pfic-cell-input {
+  display: block;
+  width: 100%;
+  height: 48px;
+  padding: 0 10px;
+  border: 1px solid #dfdfdf;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 16px;
+  letter-spacing: -0.26px;
+  color: var(--color-text);
+  box-sizing: border-box;
+}
+
+.ws-pfic-cell-input::placeholder {
+  color: var(--color-text-light);
+}
+
+.ws-pfic-cell-input.is-num {
+  text-align: right;
+}
+
+.ws-pfic-cell-input.is-readonly {
+  color: var(--color-text-light);
+  background: #fff;
+}
+
+
+.ws-pfic-table-foot {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.ws-pfic-table-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.ws-pfic-table-note {
+  margin: 0;
+  flex: 1;
+  min-width: 200px;
+  font-size: 14px;
+  line-height: 16px;
+  letter-spacing: -0.28px;
+  color: var(--color-text-sub);
+  text-align: right;
+}
+
+@media (max-width: 767px) {
+  .ws-pfic-cell-input { height: 40px; }
+  .ws-pfic-desc,
+  .ws-pfic-excel-upload,
+  .ws-pfic-excel-hint,
+  .ws-pfic-year-chip { font-size: 14px; }
+}

@@ -1,0 +1,131 @@
+@charset "utf-8";
+.detail-breadcrumb { display:flex; gap:12px; align-items:center; font-size:14px; line-height:24px; color:var(--color-text-sub); }
+.detail-breadcrumb a { color:inherit; text-decoration:none; }
+.detail-summary { display:flex; justify-content:space-between; align-items:center; gap:32px; }
+.detail-name-row,.detail-contact { display:flex; align-items:center; flex-wrap:wrap; gap:16px; }
+.detail-id { margin-top:6px; color:var(--color-text-muted); font-size:14px; line-height:24px; }
+.detail-contact { margin-top:16px; font-size:16px; line-height:24px; color:var(--color-text-sub); overflow-wrap:anywhere; }
+.detail-summary-right { display:flex; align-items:center; gap:30px; }
+.detail-meta { display:flex; flex-wrap:wrap; gap:32px; font-size:16px; line-height:24px; }
+.detail-meta dt { color:var(--color-text-muted); margin-bottom:6px; font-size:14px; }
+.detail-meta dd { margin:0; color:var(--color-text); }
+.detail-section-head { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:24px; }
+.detail-task-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:24px; }
+.detail-bottom { display:flex; justify-content:space-between; align-items:center; gap:16px; }
+.detail-bottom p { color:var(--color-text-muted); font-size:13px; line-height:20px; }
+.detail-bottom a { margin-left:auto; text-decoration:none; white-space:nowrap; }
+.detail-dialog { width:min(740px,calc(100vw - 32px)); max-height:85vh; box-sizing:border-box; padding:28px; border:1px solid var(--color-border); border-radius:24px; background:var(--color-surface); color:var(--color-text); font-family:inherit; }
+.detail-dialog::backdrop { background:rgba(20,30,45,.4); }
+.detail-dialog-head { display:flex; justify-content:space-between; gap:16px; align-items:center; margin-bottom:24px; }
+.detail-dialog-head button { flex-shrink:0; }
+#dialog-body { display:flex; flex-direction:column; gap:20px; font-size:16px; line-height:24px; }
+#dialog-body p { color:var(--color-text-sub); }
+#dialog-body h3 { font-size:18px; line-height:30px; font-weight:600; }
+.detail-field { display:flex; flex-direction:column; gap:8px; }
+.detail-field textarea,.detail-field input,.detail-add input,.detail-quote input { width:100%; box-sizing:border-box; padding:12px; border:1px solid var(--color-border); border-radius:8px; background:white; color:var(--color-text-form); font:400 16px/24px Pretendard,sans-serif; }
+.detail-field textarea { min-height:130px; resize:vertical; }
+.detail-dialog .return-download-btn { align-self:flex-start; }
+.detail-info { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+.detail-info dt { color:var(--color-text-muted); font-size:14px; }
+.detail-info dd { margin:6px 0 0; overflow-wrap:anywhere; }
+.detail-info > div { min-width:0; }
+.detail-info-save { align-self:flex-end; }
+.detail-profile-form {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding-bottom:24px;border-bottom:1px solid var(--color-border);}
+.detail-profile-field {display:flex;flex-direction:column;gap:8px;min-width:0;}
+.detail-profile-field:first-child {grid-column:1 / -1;}
+.detail-profile-field label {font-size:16px;font-weight:500;line-height:24px;letter-spacing:-.32px;color:var(--color-text-sub);}
+.detail-profile-field input {width:100%;height:60px;box-sizing:border-box;padding:0 20px;border:1px solid var(--color-border);border-radius:var(--radius-sm);background:#fff;color:var(--color-text);font-family:inherit;font-size:16px;letter-spacing:-.32px;}
+.detail-profile-field input:focus {outline:2px solid var(--color-primary);outline-offset:2px;}
+.detail-profile-field input::placeholder {color:var(--color-text-light);}
+.detail-profile-actions {grid-column:1 / -1;display:flex;justify-content:flex-end;}
+@media(max-width:767px){.detail-profile-form {grid-template-columns:1fr;}}
+.detail-docrow { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:12px 0; border-bottom:1px solid var(--color-border); }
+.detail-docrow label { display:flex; gap:8px; align-items:center; }
+.detail-docrow input[type=checkbox] { width:18px; height:18px; accent-color:var(--color-primary); }
+.detail-docrow small { font-size:14px; color:var(--color-text-muted); }
+.detail-add { display:flex; align-items:center; gap:12px; }
+.detail-add button { white-space:nowrap; }
+.detail-files { list-style:none; margin:0; padding:0; }
+.detail-files li { padding:12px; background:white; border:1px solid var(--color-border); border-radius:8px; margin-top:8px; overflow-wrap:anywhere; }
+.detail-dialog-note { font-size:14px; line-height:22px; }
+.detail-quote { width:100%; border-collapse:collapse; }
+.detail-quote th,.detail-quote td { padding:10px 6px; border-bottom:1px solid var(--color-border); text-align:left; }
+.detail-quote input { padding:6px; min-width:0; }
+#dialog-status { margin-top:16px; font-size:14px; line-height:22px; color:var(--color-primary); }
+@media(max-width:1400px) { .detail-task-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .detail-summary { align-items:flex-start; flex-direction:column; } }
+@media(max-width:767px) { .detail-task-grid { grid-template-columns:1fr; } .detail-summary-right { flex-wrap:wrap; gap:20px; } .detail-meta { gap:20px; } .detail-task-head { flex-direction:row; align-items:center; } .detail-dialog { padding:20px; } .detail-info { grid-template-columns:1fr; } .detail-bottom { align-items:flex-start; flex-direction:column; } }
+
+/* 고객 app.css / app-process.css 컴포넌트 사용, 관리자 업무 그리드 배치만 보완 */
+.detail-steps { list-style:none; margin:0; padding:0; }
+.detail-steps .app-step { cursor:default; }
+.detail-task-grid { gap:24px; }
+.detail-task { flex-direction:column; align-items:stretch; justify-content:flex-start; gap:16px; padding:20px; min-width:0; }
+.detail-task-head { display:flex; align-items:flex-start; gap:12px; }
+.detail-task-head .app-task-title { flex:1; min-width:0; word-break:keep-all; }
+.detail-task .app-task-desc { margin:0 0 8px; }
+.detail-task > button { margin-top:auto; align-self:flex-start; }
+.detail-task .process-btn { padding:12px 20px; }
+.detail-dialog .process-btn { align-self:flex-start; }
+.detail-dialog .detail-info-save { align-self:flex-end; }
+.detail-meta { gap:24px; }
+.detail-bottom a { text-decoration:none; }
+@media(max-width:1400px) { .detail-task-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:767px) { .detail-task-grid { grid-template-columns:1fr; } }
+
+/* 원본8번: 고객정보/진행단계 병렬 + 업무별 4×2 카드 */
+.detail-overview { display:grid; grid-template-columns:360px minmax(0,1fr); gap:30px; padding:30px 20px; }
+.detail-overview .detail-summary { display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:14px; border-right:1px solid var(--color-border); padding-right:24px; }
+.detail-overview .detail-id,.detail-overview .detail-contact { margin:0; }
+.detail-progress { min-width:0; }
+.detail-progress .detail-section-head { margin-bottom:24px; }
+.detail-progress #current-stage { font-size:14px; }
+.detail-timeline { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(9,minmax(0,1fr)); }
+.detail-timeline li { position:relative; text-align:center; padding:0 4px; }
+.detail-timeline li::before { content:''; position:absolute; height:2px; background:var(--color-border); top:14px; left:0; right:0; }
+.detail-timeline li:first-child::before { left:50%; }
+.detail-timeline li:last-child::before { right:50%; }
+.detail-timeline .is-done::before { background:var(--color-primary); }
+.detail-step-node { position:relative; margin:0 auto 14px; display:flex; align-items:center; justify-content:center; width:28px; height:28px; border:1px solid var(--color-border); border-radius:50%; background:white; color:var(--color-text-sub); font-size:14px; font-weight:600; }
+.detail-step-node img { width:14px; height:14px; }
+.is-current .detail-step-node { background:var(--color-primary); border-color:var(--color-primary); color:white; }
+.is-done .detail-step-node { background:var(--color-primary-soft); border-color:var(--color-primary); }
+.detail-step-name { display:block; font-size:16px; line-height:24px; letter-spacing:-.32px; word-break:keep-all; color:var(--color-text-sub); }
+.is-current .detail-step-name { color:var(--color-primary); font-weight:600; }
+.detail-task { display:flex; flex-direction:column; gap:20px; background:white; border:1px solid var(--color-border); border-radius:16px; padding:24px; min-height:260px; }
+.detail-task .app-task-icon { border-radius:50%; background:var(--color-primary-soft); }
+.detail-task-description { font-size:16px; line-height:24px; letter-spacing:-.32px; color:var(--color-text-sub); word-break:keep-all; }
+.detail-task > a { margin-top:auto; align-self:center; text-decoration:none; text-align:center; }
+@media(max-width:1400px) { .detail-overview { grid-template-columns:1fr; } .detail-overview .detail-summary { border-right:0; border-bottom:1px solid var(--color-border); padding:0 0 24px; } }
+@media(max-width:1023px) { .detail-timeline { display:flex; overflow-x:auto; padding-bottom:12px; } .detail-timeline li { flex:0 0 105px; } }
+@media(max-width:767px) { .detail-task { min-height:230px; } }
+
+/* Figma 83:2198 — 고객 상세 주요 업무 영역만 적용 */
+.detail-tasks-figma {padding:20px;border-radius:24px;background:#fcfcfc;}
+.detail-tasks-heading {margin-bottom:30px;}
+.detail-tasks-heading > p {margin-top:6px;font-size:16px;line-height:24px;letter-spacing:-.32px;color:#676767;}
+.detail-tasks-figma .detail-task-grid {gap:30px 24px;}
+.detail-tasks-figma .detail-task {padding:16px;gap:24px;min-height:0;background:#fff;border:1px solid #eee;border-radius:16px;align-items:flex-start;}
+
+.detail-tasks-figma .detail-figma-icon {width:64px;height:64px;border-radius:8px;background:#f0f4f9;border:0;}
+.detail-task-text {display:flex;flex-direction:column;gap:16px;width:100%;}
+.detail-task-text .app-task-title {font-size:20px;line-height:32px;font-weight:600;letter-spacing:-.4px;word-break:keep-all;color:var(--color-text);}
+.detail-tasks-figma .detail-task-description {margin-top:6px;font-size:16px;line-height:24px;letter-spacing:-.32px;color:#676767;word-break:keep-all;}
+.detail-task-step {font-size:14px;line-height:26px;letter-spacing:-.28px;color:var(--color-text-sub);}
+.detail-task > .detail-task-open {display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:48px;box-sizing:border-box;margin-top:auto;padding:11px 20px;border:1px solid var(--color-border);border-radius:8px;background:#fff;color:var(--color-text-muted);font-size:16px;line-height:24px;font-weight:600;text-decoration:none;transition:background .18s,color .18s,border-color .18s;}
+.detail-task-open:hover,.detail-task-open:focus-visible {border-color:var(--color-primary);color:var(--color-primary);background:var(--color-primary-soft);}
+.detail-task-open:focus-visible {outline:2px solid var(--color-primary);outline-offset:3px;}
+
+.detail-task-open > svg {width:16px;height:16px;flex-shrink:0;}
+
+.detail-progress-actions {display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+.detail-history-list {list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px;}
+.detail-history-list li {display:flex;flex-direction:column;align-items:stretch;gap:16px;padding:20px;}
+.detail-history-content {display:flex;flex-direction:column;align-items:flex-start;gap:8px;}
+.detail-history-content .app-badge {background:var(--color-primary);color:#fff;}
+.detail-history-meta {display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;padding-top:12px;border-top:1px solid var(--color-border);}
+.detail-history-date,.detail-history-actor {font-size:14px;line-height:22px;color:var(--color-text-sub);}
+.detail-history-stage {margin:0;word-break:keep-all;}
+#dialog-body .detail-history-stage {color:var(--color-text);}
+.detail-history-list strong {font-size:16px;line-height:24px;font-weight:600;}
+.detail-history-empty {padding:40px 16px;text-align:center;background:var(--color-bg);border-radius:8px;}
+@media(max-width:767px){.detail-history-list li {padding:16px;}.detail-history-meta {flex-direction:column;}.detail-profile-field input,.detail-task .detail-task-open {height:40px;padding:0 16px;box-sizing:border-box;}.detail-contact,.detail-meta,#dialog-body,.detail-field textarea,.detail-field input,.detail-add input,.detail-quote input,.detail-profile-field label,.detail-profile-field input,.detail-step-name,.detail-task-description,.detail-tasks-heading p,.detail-tasks-figma .detail-task-description,.detail-task .detail-task-open,.detail-history-list strong {font-size:14px;}}

@@ -1,0 +1,27 @@
+.case-heading,.case-context { display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap; }
+.case-heading p { margin-top:6px; }
+.case-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:16px; }
+.case-meta { display:flex; flex-wrap:wrap; gap:8px 20px; font-size:16px; line-height:24px; letter-spacing:-0.32px; color:var(--color-text-sub); }
+.case-context { margin-bottom:24px; }
+.case-context strong { font-size:18px; font-weight:600; }
+.case-form { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
+.case-field { display:flex; flex-direction:column; gap:12px; font-size:16px; }
+.case-form-actions { grid-column:1/-1; display:flex; justify-content:flex-end; }
+.case-form .process-input { width:100%; box-sizing:border-box; }
+.case-list-heading { display:flex; gap:16px; align-items:center; justify-content:space-between; flex-wrap:wrap; margin-bottom:24px; }
+.case-status { color:var(--color-primary); font-size:16px; }
+@media(max-width:767px){.case-grid,.case-form{grid-template-columns:1fr;}}
+
+.app-stack > .case-context { margin-bottom:0; }
+
+.case-year-select { width:160px; margin:0; flex-shrink:0; }
+
+
+/* Dashboard task-card structure; only content wrapping is specific to cases. */
+.case-card { min-width:0; }
+.case-card-copy { min-width:0; }
+.case-card-copy .app-task-title { overflow-wrap:anywhere; }
+.case-card-copy .app-task-desc { line-height:24px; }
+.case-card-stage { color:var(--color-primary); }
+.case-card .process-btn { flex-shrink:0; }
+@media(max-width:767px){.case-card{flex-wrap:wrap;}.case-card .process-btn{margin-left:auto;}.case-meta,.case-field,.case-status{font-size:14px;}}

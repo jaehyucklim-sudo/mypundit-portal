@@ -1,0 +1,1076 @@
+@charset "utf-8";
+
+/* Step2 워크시트 — 133:3204 */
+
+.ws-page-title {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.56px;
+  line-height: 42px;
+  color: var(--color-text);
+}
+
+.ws-page-desc {
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: -0.32px;
+  line-height: 24px;
+  color: var(--color-text-sub);
+  margin-top: 8px;
+}
+
+.ws-layout {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.ws-nav-col {
+  width: 320px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.ws-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+
+.ws-nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.32px;
+  line-height: 24px;
+  color: var(--color-text-sub);
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+.ws-nav-item.is-active {
+  background: #fff;
+  border: 1px solid #dfdfdf;
+  color: var(--color-primary);
+}
+
+.ws-nav-item.is-done {
+  color: var(--color-text);
+}
+
+.ws-nav-item.is-done:hover {
+  color: var(--color-primary);
+}
+
+.ws-nav-item.is-unlinked {
+  cursor: default;
+  pointer-events: none;
+  opacity: 1;
+}
+
+.ws-nav-item .sub {
+  font-size: 14px;
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.ws-nav-status {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid #dfdfdf;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ws-nav-status img {
+  width: 12px;
+  height: 12px;
+}
+
+.ws-nav-status.is-done {
+  border: none;
+  background: var(--color-primary);
+}
+
+.ws-nav-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.ws-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 18px 30px;
+  border-radius: 500px;
+  border: 1px solid #dfdfdf;
+  background: #fff;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.32px;
+  line-height: 24px;
+  color: var(--color-text-sub);
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.ws-btn.is-primary {
+  background: #121212;
+  border-color: #121212;
+  color: #fff;
+}
+
+.ws-btn.is-secondary {
+  background: #e7e7e7;
+  border-color: #e7e7e7;
+  color: var(--color-text-sub);
+}
+
+.ws-form-panel {
+  flex: 1;
+  min-width: 0;
+  background: var(--color-surface);
+  border-radius: 24px;
+  padding: 20px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.ws-form-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 0;
+}
+
+.ws-form-head-title {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.44px;
+  line-height: 36px;
+}
+
+.ws-text-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.32px;
+  color: var(--color-text);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  padding: 0;
+}
+
+.ws-text-btn img {
+  width: 20px;
+  height: 20px;
+}
+
+/* Figma 134:8138 — TAB bar */
+.ws-tabs {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: nowrap;
+  width: 100%;
+  border-bottom: 1px solid var(--color-border);
+  margin-bottom: 0;
+  box-sizing: border-box;
+}
+
+.ws-tab-list {
+  display: flex;
+  gap: 24px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.ws-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 16px;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.32px;
+  line-height: 24px;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+button.ws-tab {
+  padding-top: 0;
+  padding-left: 0;
+  padding-right: 0;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+button.ws-tab.is-active {
+  border-bottom-color: var(--color-primary);
+}
+
+.ws-tab.is-active {
+  color: var(--color-primary);
+  border-bottom-color: var(--color-primary);
+}
+
+.ws-tab.is-unlinked {
+  pointer-events: none;
+  cursor: default;
+}
+
+/* Figma 134:8161 · 136:11463 · 136:13582 · 136:13971 — white outline 추가 (부양가족=icon-plus-sm · 그 외 +=icon-plus-only-sm) */
+.ws-tab-add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border: 1px solid #dfdfdf;
+  border-radius: 6px;
+  background: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: -0.28px;
+  color: #676767;
+  cursor: pointer;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.ws-tab-add img {
+  width: 16px;
+  height: 16px;
+}
+
+.ws-dependent-panels {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  width: 100%;
+}
+
+.ws-dependent-group {
+  display: none;
+  flex-direction: column;
+  gap: 40px;
+  width: 100%;
+}
+
+.ws-dependent-group.is-active {
+  display: flex;
+}
+
+/* Figma 133:3412 — section block */
+.ws-section {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding-bottom: 40px;
+  margin-bottom: 0;
+  border-bottom: 1px dashed #ccc;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.ws-form-panel > .ws-section:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.ws-section-title {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.44px;
+  line-height: 36px;
+  margin: 0;
+}
+
+.ws-section-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0;
+  width: 100%;
+}
+
+.ws-section-title-row .ws-section-title {
+  margin: 0;
+}
+
+.ws-title-with-chip {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.ws-chip-btn.is-on:not(.is-dark) {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #fff;
+}
+
+.ws-chip-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  background: #e7e7e7;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: -0.28px;
+  color: var(--color-text-sub);
+  cursor: pointer;
+}
+
+.ws-none-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--color-text-sub);
+  letter-spacing: -0.48px;
+}
+
+.ws-check-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border: 1px solid #ddd;
+  border-radius: 2px;
+  background: #fff;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.ws-none-check.is-checked .ws-check-box,
+.ws-stocks-check input:checked + .ws-check-box,
+.ws-pfic-check input:checked + .ws-check-box {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+}
+
+.ws-none-check.is-checked .ws-check-box::after,
+.ws-stocks-check input:checked + .ws-check-box::after,
+.ws-pfic-check input:checked + .ws-check-box::after {
+  content: "";
+  display: block;
+  width: 5px;
+  height: 9px;
+  margin-top: -2px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  box-sizing: border-box;
+}
+
+.is-none-disabled {
+  opacity: 0.45;
+}
+
+.ws-select[aria-disabled="true"] {
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+.ws-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.ws-row {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.ws-row > * {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.ws-row.is-3 > * {
+  flex: 1 1 0;
+}
+
+.ws-field {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ws-label {
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.32px;
+  line-height: 24px;
+  color: var(--color-text-sub);
+}
+
+.ws-label .muted {
+  color: var(--color-text-light);
+  font-weight: 500;
+}
+
+.ws-label-sm {
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: -0.28px;
+  line-height: 16px;
+  color: var(--color-text-sub);
+}
+
+.ws-label-sm .muted {
+  color: var(--color-text-light);
+}
+
+.ws-label-group {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: -0.32px;
+  color: var(--color-text-sub);
+  margin: 0;
+}
+
+.ws-label-group .muted {
+  color: var(--color-text-light);
+  font-weight: 500;
+}
+
+/* Figma 134:8175 — 영문 성함 */
+.ws-en-name-block {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.ws-input,
+.ws-select {
+  height: 60px;
+  padding: 0 20px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  font-family: inherit;
+  font-size: 16px;
+  letter-spacing: -0.32px;
+  color: var(--color-text);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.ws-input::placeholder {
+  color: var(--color-text-light);
+}
+
+.ws-select {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: default;
+}
+
+.ws-select .val {
+  color: #505050;
+}
+
+.ws-select .val.is-ph {
+  color: var(--color-text-light);
+}
+
+.ws-select img {
+  width: 10px;
+  height: 6px;
+  flex-shrink: 0;
+}
+
+.ws-select.is-cell-select img {
+  width: 8px;
+  height: 5px;
+}
+
+.ws-input-with-icon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  padding: 0 20px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  box-sizing: border-box;
+}
+
+.ws-input-with-icon input {
+  border: none;
+  flex: 1;
+  font-family: inherit;
+  font-size: 16px;
+  color: var(--color-text);
+  background: transparent;
+  min-width: 0;
+}
+
+.ws-input-with-icon input::placeholder {
+  color: var(--color-text-light);
+}
+
+.ws-input-with-icon img {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.ws-label-help {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ws-label-help img {
+  width: 18px;
+  height: 18px;
+}
+
+.ws-address-block {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.ws-address-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 0;
+  width: 100%;
+}
+
+.ws-address-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* Figma 136:9271 — 주소 검색 · 주신고인과 주소/정보 동일 (gray chip · h32 · gap 6) */
+.ws-address-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ws-action-chip-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  background: #e7e7e7;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: -0.28px;
+  color: #676767;
+  cursor: pointer;
+  box-sizing: border-box;
+  white-space: nowrap;
+}
+
+.ws-action-chip-btn:hover {
+  background: #ddd;
+}
+
+/* Figma 136:9271 — 주소 검색 (동일 칩 크기 · 배경 #2c2c2c) */
+.ws-action-chip-btn.is-address-search {
+  background: #2c2c2c;
+  color: #fff;
+}
+
+.ws-action-chip-btn.is-address-search:hover {
+  background: #121212;
+}
+
+.ws-btn-sm-dark {
+  display: inline-flex;
+  padding: 8px 12px;
+  background: #121212;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.28px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* Figma 136:9698 / 136:13981 — 8×12 · 14 SemiBold gray chip (행 추가·삭제 · 내역 · FBAR 등) */
+.ws-btn-outline-sm,
+.ws-property-delete-btn,
+.ws-rental-delete-btn,
+.ws-gift-delete-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  background: #e7e7e7;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: -0.28px;
+  color: #676767;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.ws-property-delete-btn:disabled,
+.ws-rental-delete-btn:disabled,
+.ws-gift-delete-btn:disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* 탭 툴바 → 「부동산 N · 삭제」/증여 카드 헤드까지 정확히 40px (부모 flex gap 40과 중복 방지) */
+.ws-form-panel > .ws-tabs[data-ws-property-tabs] + :is([data-ws-property-panels], .ws-rental-panels),
+.ws-property-panel > .ws-property-tab-toolbar + [data-ws-property-panels],
+.ws-gift-panel-inner > .ws-gift-tab-toolbar + .ws-gift-cards {
+  margin-top: -40px;
+  padding-top: 40px;
+  box-sizing: border-box;
+}
+
+/* Step2 — 「주신고인과 ~ 동일」 gray chip (Figma 136:9271 · 출입국 136:10074) */
+.ws-text-link.ws-sync-link-btn {
+  padding: 0;
+  border: none;
+  background: none;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: -0.28px;
+  cursor: pointer;
+}
+
+.ws-action-chip-btn.ws-sync-link-btn {
+  color: #676767;
+}
+
+.ws-radio-inline {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* 워크시트 작성 안내 */
+.ws-guide-panel {
+  margin-bottom: 0;
+}
+
+.ws-guide-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+.ws-guide-collapse {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.32px;
+  color: var(--color-text);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  padding: 0;
+}
+
+.ws-guide-collapse img {
+  width: 20px;
+  height: 20px;
+}
+
+.ws-guide-body.is-collapsed {
+  display: none;
+}
+
+.ws-guide-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--color-border);
+  margin-bottom: 16px;
+}
+
+.ws-guide-item:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.ws-guide-num {
+  width: 60px;
+  flex-shrink: 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--color-text-light);
+  letter-spacing: -0.32px;
+  line-height: 24px;
+  padding-top: 2px;
+}
+
+.ws-guide-text h3 {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.36px;
+  line-height: 30px;
+  margin: 0 0 4px;
+}
+
+.ws-guide-text p {
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: -0.28px;
+  line-height: 16px;
+  color: var(--color-text-sub);
+  margin: 0;
+}
+
+.ws-stack-gap40 {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* 미국 출입국 내역 (Step2 — entry) */
+.ws-entry-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.ws-entry-na {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  box-sizing: border-box;
+}
+
+.ws-none-check.is-strong {
+  color: #2c2c2c;
+  letter-spacing: -0.48px;
+  flex-shrink: 0;
+}
+
+.ws-entry-na-desc {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  letter-spacing: -0.32px;
+  color: var(--color-text-sub);
+}
+
+/* Figma 133:3858 등 — .ws-form-panel gap 40px 와 중복 방지 */
+.ws-entry-head {
+  margin-bottom: 0;
+}
+
+.ws-entry-head .ws-section-title {
+  margin-bottom: 6px;
+}
+
+.ws-entry-desc {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  letter-spacing: -0.32px;
+  color: var(--color-text-sub);
+}
+
+.ws-entry-desc p {
+  margin: 0;
+}
+
+.ws-entry-desc p + p {
+  margin-top: 0;
+}
+
+.ws-text-link {
+  color: var(--color-primary);
+  text-decoration: none;
+  font-weight: inherit;
+}
+
+.ws-text-link:hover {
+  text-decoration: underline;
+}
+
+.ws-tabs.is-simple {
+  justify-content: flex-start;
+  margin-bottom: 0;
+}
+
+.ws-entry-sync,
+.ws-sync-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 0;
+}
+
+.ws-entry-sync-hint,
+.ws-sync-hint {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 16px;
+  letter-spacing: -0.28px;
+  color: var(--color-text-sub);
+}
+
+.ws-entry-grid {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.ws-entry-col {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ws-entry-col.is-days {
+  flex: 0 0 160px;
+  max-width: 160px;
+}
+
+.ws-entry-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ws-input.is-days {
+  text-align: right;
+}
+
+.ws-entry-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 40px;
+}
+
+.ws-col-fixed {
+  flex: 0 0 349px;
+  max-width: 349px;
+}
+
+@media (max-width:1023px) {
+  .ws-layout {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ws-nav-col {
+    width: 100%;
+  }
+
+  .ws-row {
+    flex-direction: column;
+  }
+
+  .ws-entry-grid {
+    flex-direction: column;
+  }
+
+  .ws-entry-col.is-days {
+    flex: 1 1 auto;
+    max-width: none;
+  }
+
+  .ws-col-fixed {
+    flex: 1 1 auto;
+    max-width: none;
+  }
+}
+
+/* Step2·3 제출 전 안내 / Step4 진입 후 수정 불가 팝업 (PAGE3 PDF) */
+.ws-submit-dialog {
+  width: min(480px, calc(100vw - 32px));
+  max-width: 100%;
+  padding: 0;
+  border: none;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 26, 59, 0.12);
+  font-family: Pretendard, sans-serif;
+}
+
+.ws-submit-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.ws-submit-dialog-inner {
+  padding: 28px 24px 24px;
+  box-sizing: border-box;
+}
+
+.ws-submit-dialog-message {
+  margin: 0 0 24px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: -0.32px;
+  color: var(--color-text);
+  text-align: center;
+  word-break: keep-all;
+}
+
+.ws-submit-dialog-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.ws-submit-dialog-actions .process-btn {
+  min-width: 100px;
+  padding: 14px 24px;
+}
+
+body.is-ws-locked .ws-form-panel,
+body.is-ws-locked .upload-checklist-panel,
+body.is-ws-locked .upload-doc-section {
+  opacity: 0.92;
+}
+
+/* Shared Excel upload button — same metrics as the template download button. */
+.ws-excel-upload-btn {
+  position:relative; display:inline-flex; align-items:center; justify-content:flex-start;
+  gap:6px; min-height:34px; padding:8px 12px; box-sizing:border-box;
+  border:1px solid #dfdfdf; border-radius:6px; background:#fff;
+  font-family:inherit; font-size:14px; font-weight:600; line-height:16px;
+  letter-spacing:-.28px; color:var(--color-text-sub); cursor:pointer;
+}
+.ws-excel-upload-btn > img { width:16px; height:16px; flex:0 0 16px; }
+.ws-excel-upload-btn > span { font:inherit; letter-spacing:inherit; }
+.ws-excel-upload-btn > input[type=file] { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; }
+.ws-excel-upload-btn:focus-within { outline:2px solid var(--color-primary); outline-offset:4px; }
+
+@media (max-width: 1023px) {
+  .ws-form-head-title { font-size: 20px; }
+  .ws-page-title { font-size: 24px; line-height: 1.3; }
+}
+
+@media (max-width: 767px) {
+  .ws-form-head-title,
+  .ws-section-title { font-size: 17px; line-height: 1.4; }
+  .ws-page-title { font-size: 18px; line-height: 1.4; }
+  .ws-label { font-size: 14px; }
+  .ws-input,
+  .ws-select,
+  .ws-select.is-cell-select,
+  .ws-input-with-icon { height: 40px; padding: 0 16px; }
+  .ws-input,
+  .ws-select,
+  .ws-input-with-icon { font-size: 14px; }
+  .ws-input-with-icon input { height: auto; padding: 0; font-size: 14px; }
+  textarea { font-size: 14px; }
+  .ws-page-desc,
+  .ws-nav-item,
+  .ws-btn,
+  .ws-text-btn,
+  .ws-tab,
+  .ws-none-check,
+  .ws-label-group,
+  .ws-guide-collapse,
+  .ws-guide-num,
+  .ws-entry-na-desc,
+  .ws-entry-desc,
+  .ws-submit-dialog-message { font-size: 14px; }
+  .ws-btn,
+  .upload-submit-actions .ws-btn { height: 40px; padding: 0 16px; box-sizing: border-box; line-height: 1.2; }
+  .ws-excel-upload-btn { min-height: 36px; padding: 6px 12px; font-size: 14px; }
+}
+.ws-col-note { margin: 0 0 var(--space-12); font-size: var(--font-size-16); line-height: 1.5; color: var(--color-text-sub); }
+.ws-live .ws-excel-upload-btn { display: none; }

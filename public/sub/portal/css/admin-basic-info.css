@@ -1,0 +1,25 @@
+@charset "utf-8";
+/* Scoped to the basic-information screen. Shared customer components remain unchanged. */
+.basic-info-head .app-section-desc {margin-top:8px;}
+.basic-info-head .ws-tabs {margin-top:28px;}
+.basic-info-panel[hidden] {display:none;}
+.basic-info-panel .basic-heading {display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px;}
+.basic-info-panel .basic-heading h3 {margin:0;}
+.basic-info-panel .basic-count {margin-left:10px;color:var(--color-primary);font-size:16px;font-weight:500;white-space:nowrap;}
+.basic-info-panel .basic-help {margin-bottom:24px;}
+.basic-info-panel .work-scroll {max-height:520px;overflow:auto;scrollbar-width:thin;scrollbar-color:#c4c4c4 #f5f5f5;}
+.basic-info-panel .work-table {min-width:680px;table-layout:fixed;}
+.basic-info-panel .work-table.documents {min-width:440px;}
+.basic-info-panel .work-table th:first-child {width:66px;}
+.basic-info-panel .work-table.services th:nth-child(3) {width:190px;}
+.basic-info-panel .work-table th:last-child {width:90px;}
+.basic-info-panel .work-table th {position:sticky;top:0;z-index:2;}
+.basic-info-panel .work-table th:last-child,.basic-info-panel .work-table td:last-child {position:sticky;right:0;background:#fff;text-align:center;box-shadow:-1px 0 0 var(--color-border);}
+.basic-info-panel .work-table th:last-child {background:#f8f8f8;z-index:3;}
+.basic-info-panel .work-table td:first-child {text-align:center;color:var(--color-text-sub);}
+.basic-info-panel .work-table input[type=number] {text-align:right;}
+.basic-info-panel .basic-actions {display:flex;align-items:center;justify-content:flex-end;gap:20px;padding-top:24px;margin-top:24px;border-top:1px solid var(--color-border);}
+.basic-info-panel .basic-status {margin-right:auto;font-size:14px;line-height:22px;color:var(--color-text-sub);}
+.basic-info-panel .basic-status:empty {display:none;}
+.basic-info-panel .basic-empty {padding:36px;text-align:center;}
+@media(max-width:767px){.basic-info-panel .basic-heading {align-items:flex-start;flex-wrap:wrap;}.basic-info-panel .basic-actions {flex-wrap:wrap;}.basic-info-panel .basic-status {width:100%;}.basic-info-panel .basic-actions .process-btn {width:100%;}.basic-info-panel .work-table td,.basic-info-panel .work-table th {padding:12px;}.basic-info-panel .basic-count {font-size:14px;}}

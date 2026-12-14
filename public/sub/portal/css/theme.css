@@ -1,0 +1,25 @@
+@charset "utf-8";
+/* Figma Submain 2 — brand tokens */
+:root {
+  --color-primary: #00459c;
+  --color-primary-light: #3874c0;
+  --color-primary-bg: #e7eff9;
+  --color-primary-soft: #eff4fa;
+  --color-primary-badge: #dfeaf6;
+  --color-text: #2c2c2c;
+  --color-text-sub: #676767;
+  --color-text-muted: #878787;
+  --color-text-light: #a8a8a8;
+  --color-text-form: #505050;
+  --color-border: #eee;
+  --color-surface: #fcfcfc;
+  --color-page-bg: #f4f4f4;
+  --color-panel-gray: #f1f1f1;
+  --color-btn-gray: #dfdfdf;
+  --color-step-muted: #ccc;
+  --sidebar-width: 380px;
+  --sidebar-width-collapsed: 100px;
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+}

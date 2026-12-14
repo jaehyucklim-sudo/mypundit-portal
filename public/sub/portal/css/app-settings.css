@@ -1,0 +1,24 @@
+@charset "utf-8";
+
+/* 개인설정 — PAGE 6 · 레이아웃만 (라벨·입력은 app-worksheet.css ws-*) */
+
+.settings-page-panel .app-section-head {
+  margin-bottom: 34px;
+}
+
+.settings-block + .settings-block {
+  margin-top: 40px;
+  padding-top: 40px;
+  border-top: 1px solid var(--color-border);
+}
+
+.settings-subtitle {
+  margin: 0 0 24px;
+}
+
+.settings-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 32px;
+}

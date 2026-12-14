@@ -1,0 +1,21 @@
+
+# Runtime state, uploads, sessions, and test runs stay on this computer.
+.local-data*/
+.local-share*/
+node_modules/
+dist/
+*.log
+.env
+.env.*
+!.env.example
+.cache/
+.ai/
+desktop.ini
+Thumbs.db
+.DS_Store
+
+# Keep only the fabricated source fixtures required by automated tests.
+qa/*
+!qa/workflow-seed.before-approved-inputs.json
+reference/*
+!reference/approved-source-inputs.json

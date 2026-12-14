@@ -1,4 +1,6 @@
 import {emailEscape as h} from './quote-email.js';
+import {normalizeRich,richValues,fillRich,renderRich} from './email-rich-content.js';
+import {buildProgressEmail} from './progress-email.js';
 
 export const notificationTemplate={
   kind:'GENERAL',revision:0,
@@ -13,17 +15,22 @@ export const notificationFields=[
   {key:'subject',label:'메일 제목',limit:180,required:true},
   {key:'heading',label:'본문 제목',limit:240,rows:3,required:true},
   {key:'body',label:'안내 본문',limit:12000,rows:9,required:true},
+  {key:'credential_title',label:'비밀번호 섹션 제목',limit:80,account:true},
+  {key:'credential_value',label:'임시 비밀번호 (별도로 발급한 값)',limit:128,account:true},
+  {key:'section_title',label:'안내 섹션 제목',limit:80,progress:true},
   {key:'highlight',label:'강조 안내 (선택)',limit:4000,rows:4},
-  {key:'closing',label:'하단 안내 문구',limit:6000,rows:5},
   {key:'button_label',label:'버튼 문구 (선택)',limit:80},
-  {key:'button_url',label:'버튼 이동 주소 (선택)',limit:2048}
+  {key:'button_url',label:'버튼 이동 주소 (선택)',limit:2048},
+  {key:'button_note',label:'버튼 아래 안내',limit:1000,rows:2,progress:true},
+  {key:'closing',label:'하단 안내 문구',limit:6000,rows:5}
 ];
-export const notificationVariableNames=['고객명','담당자명','담당자이메일','케이스명','로그인아이디','포털주소','로그인주소'];
-export function notificationValues(value){return Object.fromEntries(notificationFields.map(({key})=>[key,String(value?.[key]??'')]));}
+export const notificationVariableNames=['고객명','담당자명','담당자이메일','케이스명','로그인아이디','포털주소','로그인주소','임시비밀번호'];
+export function notificationValues(value){const rich=richValues(value,['body','highlight','closing']);return {...Object.fromEntries(notificationFields.map(({key})=>[key,String(value?.[key]??'')])),layout:['PROGRESS','ACCOUNT'].includes(value?.layout)?value.layout:'STANDARD',...(Object.keys(rich).length?{rich}:{})};}
 export function fillNotificationTemplate(template,model){
   const origin=new URL(model.portalOrigin||'http://localhost:4173').origin;
   const values={'고객명':model.customer?.name||'고객','담당자명':model.staff?.name||'담당자','담당자이메일':model.staff?.email||'','케이스명':model.case?.name||'','로그인아이디':model.customer?.login||model.customer?.email||'','포털주소':new URL('/sub/portal/app/dashboard.php'+(model.case?.id?'?case_id='+encodeURIComponent(model.case.id):''),origin).href,'로그인주소':new URL('/sub/portal/app/index.php',origin).href};
-  return Object.fromEntries(Object.entries(notificationValues(template)).map(([key,text])=>[key,text.replace(/\{\{(.*?)\}\}/g,(token,name)=>values[name]??token)]));
+  values['임시비밀번호']=model.sample?'Sample2026!#':model.temporaryPassword||'';
+  return fillRich(template,Object.fromEntries(Object.entries(notificationValues(template)).filter(([key])=>key!=='rich').map(([key,text])=>[key,text.replace(/\{\{(.*?)\}\}/g,(token,name)=>values[name]??token)])),values,['body','highlight','closing']);
 }
 export function notificationHref(value,origin='http://localhost:4173'){
   if(!value)return '';
@@ -33,26 +40,32 @@ export function notificationHref(value,origin='http://localhost:4173'){
   return url.href;
 }
 export function validateNotificationDraft(value,{allowEmpty=false,template=false}={}){
-  const result=notificationValues(value);
+  const result=normalizeRich(value,notificationValues(value),['body','highlight','closing']);
   for(const {key,label,limit,required} of notificationFields){result[key]=result[key].trim();if(result[key].length>limit)throw Error(label+' 입력 길이를 확인해 주세요.');if(!allowEmpty&&required&&!result[key])throw Error(label+'을 입력해 주세요.');}
   if(/[\r\n]/.test(result.subject))throw Error('이메일 제목에는 줄바꿈을 넣을 수 없습니다.');
+  if(result.layout==='ACCOUNT'){
+    if(template&&result.credential_value!=='{{임시비밀번호}}')throw Error('공통 템플릿에는 {{임시비밀번호}} 변수를 사용해 주세요. 고객별 작성창에서 발급된 값을 입력할 수 있습니다.');
+    if(!template&&!allowEmpty&&(!result.credential_value||result.credential_value.includes('{{')))throw Error('이 고객에게 별도로 발급한 임시 비밀번호를 입력해 주세요. 이 작성창은 계정 비밀번호를 변경하지 않습니다.');
+  }
   if(!allowEmpty&&Boolean(result.button_label)!==Boolean(result.button_url))throw Error('버튼 문구와 이동 주소를 함께 입력하거나 둘 다 비워 주세요.');
   if(result.button_url){const url=template?result.button_url.replace(/\{\{(포털주소|로그인주소)\}\}/g,'https://example.test/'):result.button_url;notificationHref(url);}
-  if(template)for(const text of Object.values(result))for(const [,name] of text.matchAll(/\{\{(.*?)\}\}/g))if(!notificationVariableNames.includes(name))throw Error('사용할 수 없는 자동 입력 변수입니다: '+name);
+  if(template)for(const text of [...Object.values(result),...Object.values(result.rich||{})].filter(v=>typeof v==='string'))for(const [,name] of text.matchAll(/\{\{(.*?)\}\}/g))if(!notificationVariableNames.includes(name))throw Error('사용할 수 없는 자동 입력 변수입니다: '+name);
   return result;
 }
-export function notificationFieldMarkup(value){
-  return notificationFields.map(({key,label,limit,required,rows})=>`<label class="qe-field">${label}${rows?`<textarea name="${key}" aria-label="${label}" rows="${rows}" maxlength="${limit}" ${required?'required':''}>${h(value[key])}</textarea>`:`<input name="${key}" aria-label="${label}" maxlength="${limit}" value="${h(value[key])}" ${required?'required':''}>`}</label>`).join('');
+export function notificationFieldMarkup(value,{template=false}={}){
+  const layout=notificationValues(value).layout;
+  return `<input type="hidden" name="layout" value="${layout}">`+notificationFields.filter(f=>(!f.progress||layout!=='STANDARD')&&(!f.account||layout==='ACCOUNT')).map(({key,label,limit,required,rows})=>{if(layout!=='STANDARD')label=key==='body'?'상단 안내 본문':key==='highlight'?(layout==='ACCOUNT'?'로그인 방법 안내':'진행 안내 본문'):label;return `<label class="qe-field">${label}${rows?`<textarea name="${key}" aria-label="${label}" rows="${rows}" maxlength="${limit}" ${required?'required':''}>${h(value[key])}</textarea>`:`<input name="${key}" aria-label="${label}" maxlength="${limit}" value="${h(value[key])}" ${required?'required':''} ${template&&key==='credential_value'?'readonly':''} ${key==='credential_value'?'autocomplete="off"':''}>`}</label>`;}).join('')+(layout==='ACCOUNT'?`<p class="qe-help">${template?'임시 비밀번호는 고객별 발급값을 넣는 변수입니다. 샘플 미리보기에는 예시를 표시합니다.':'계정에서 별도로 발급한 임시 비밀번호를 입력하세요. 알림 작성·전송으로 계정 비밀번호가 변경되지는 않습니다.'}</p>`:'');
 }
 export function buildNotificationEmail(model,draft,{preview=false}={}){
   const origin=new URL(model.portalOrigin||'http://localhost:4173');
   if(!['http:','https:'].includes(origin.protocol))throw Error('포털 주소가 올바르지 않습니다.');
   let href='';try{href=notificationHref(draft.button_url,origin);}catch(error){if(!preview)throw error;}
   const button=Boolean(draft.button_label&&href),assetOrigin=model.assetOrigin||origin;
+  if(['PROGRESS','ACCOUNT'].includes(draft.layout))return buildProgressEmail(model,draft,{href,button,assetOrigin});
   const fontFamily="'Pretendard',Arial,'Malgun Gothic',sans-serif";
   const fonts=[['Regular',400],['Bold',700]].map(([name,weight])=>`@font-face{font-family:'Pretendard';src:url("${h(new URL('/sub/portal/fonts/Pretendard-'+name+'.woff2',assetOrigin).href)}") format('woff2');font-weight:${weight};font-style:normal;font-display:swap}`).join('');
   const logo=new URL('/uploaded/site/brand/storage/web/1036e601ef66c1ea2eacb6c43a583d42305fbe57.png',assetOrigin).href;
   const paragraphs=text=>String(text||'').split(/\n\s*\n/).filter(Boolean).map(p=>`<p style="margin:0 0 16px;overflow-wrap:anywhere">${h(p).replaceAll('\n','<br>')}</p>`).join('');
-  const html=`<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${h(draft.subject)}</title><style>${fonts}body{margin:0}table{border-collapse:collapse}p,h1,a{overflow-wrap:anywhere}h1{word-break:keep-all}@media(max-width:520px){.email-pad{padding:24px 18px!important}.email-heading{font-size:26px!important}.email-contact{display:block!important;padding-top:20px!important;text-align:left!important}.email-logo{display:block!important}}</style></head><body style="background:#eef2f8;color:#172033;font-family:${fontFamily};line-height:1.7"><table role="presentation" width="100%" style="font-family:${fontFamily}"><tr><td style="padding:16px 8px"><table role="presentation" width="100%" style="max-width:760px;margin:auto;background:#fff;border:6px solid #203f71"><tr><td class="email-pad" style="padding:36px"><table role="presentation" width="100%"><tr><td class="email-logo"><img src="${h(logo)}" width="164" alt="PUNDIT U.S. TAX SERVICES" style="display:block;max-width:100%;height:auto"></td>${model.staff?.name||model.staff?.email?`<td class="email-contact" style="text-align:right;font-size:14px"><strong>${model.staff.name?'담당자 '+h(model.staff.name):''}</strong><br><span style="color:#526277">${h(model.staff.email||'')}</span></td>`:''}</tr></table><h1 class="email-heading" style="font-size:32px;line-height:1.4;margin:32px 0 24px;color:#10233f;font-weight:700">${h(draft.heading).replaceAll('\n','<br>')}</h1><div style="font-size:16px">${paragraphs(draft.body)}</div>${draft.highlight?.trim()?`<div style="background:#f0f5fc;border-left:3px solid #254ba9;border-radius:8px;padding:20px 22px;margin:24px 0;font-size:16px">${paragraphs(draft.highlight)}</div>`:''}${button?`<table role="presentation" style="margin:28px auto"><tr><td style="background:#254ba9;border-radius:8px;text-align:center"><a ${model.sample?'aria-disabled="true" title="샘플 미리보기에서는 이동하지 않습니다."':`href="${h(href)}" target="_blank" rel="noopener"`} style="display:inline-block;padding:16px 24px;color:#fff;text-decoration:none;font-size:16px;font-weight:700">${h(draft.button_label)} &nbsp;›</a></td></tr></table>`:''}${draft.closing?.trim()?`<div style="border-top:1px solid #dce3ee;padding-top:24px;margin-top:28px;font-size:14px;color:#526277">${paragraphs(draft.closing)}</div>`:''}</td></tr></table></td></tr></table></body></html>`;
+  const html=`<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${h(draft.subject)}</title><style>${fonts}body{margin:0}table{border-collapse:collapse}p,h1,a{overflow-wrap:anywhere}h1{word-break:keep-all}@media(max-width:520px){.email-pad{padding:24px 18px!important}.email-heading{font-size:26px!important}.email-contact{display:block!important;padding-top:20px!important;text-align:left!important}.email-logo{display:block!important}}</style></head><body style="background:#eef2f8;color:#172033;font-family:${fontFamily};line-height:1.7"><table role="presentation" width="100%" style="font-family:${fontFamily}"><tr><td style="padding:16px 8px"><table role="presentation" width="100%" style="max-width:760px;margin:auto;background:#fff;border:6px solid #203f71"><tr><td class="email-pad" style="padding:36px"><table role="presentation" width="100%"><tr><td class="email-logo"><img src="${h(logo)}" width="164" alt="PUNDIT U.S. TAX SERVICES" style="display:block;max-width:100%;height:auto"></td>${model.staff?.name||model.staff?.email?`<td class="email-contact" style="text-align:right;font-size:14px"><strong>${model.staff.name?'담당자 '+h(model.staff.name):''}</strong><br><span style="color:#526277">${h(model.staff.email||'')}</span></td>`:''}</tr></table><h1 class="email-heading" style="font-size:32px;line-height:1.4;margin:32px 0 24px;color:#10233f;font-weight:700">${h(draft.heading).replaceAll('\n','<br>')}</h1><div style="font-size:16px">${renderRich(draft,'body')}</div>${draft.highlight?.trim()?`<div style="background:#f0f5fc;border-left:3px solid #254ba9;border-radius:8px;padding:20px 22px;margin:24px 0;font-size:16px">${renderRich(draft,'highlight')}</div>`:''}${button?`<table role="presentation" style="margin:28px auto"><tr><td style="background:#254ba9;border-radius:8px;text-align:center"><a ${model.sample?'aria-disabled="true" title="샘플 미리보기에서는 이동하지 않습니다."':`href="${h(href)}" target="_blank" rel="noopener"`} style="display:inline-block;padding:16px 24px;color:#fff;text-decoration:none;font-size:16px;font-weight:700">${h(draft.button_label)} &nbsp;›</a></td></tr></table>`:''}${draft.closing?.trim()?`<div style="border-top:1px solid #dce3ee;padding-top:24px;margin-top:28px;font-size:14px;color:#526277">${renderRich(draft,'closing')}</div>`:''}</td></tr></table></td></tr></table></body></html>`;
   return {subject:draft.subject,html,body:[draft.heading,draft.body,draft.highlight,button?draft.button_label+'\n'+href:'',draft.closing].filter(Boolean).join('\n\n'),href:button?href:''};
 }

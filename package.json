@@ -10,6 +10,20 @@
     "test:sites": "node --test tests/sites-worker.test.mjs",
     "check": "node scripts/check.mjs",
     "pretest": "npm run build",
-    "test": "node --test tests/*.test.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "build:email-vendor": "node scripts/build-email-vendor.mjs"
+  },
+  "dependencies": {
+    "@tiptap/core": "3.35.2",
+    "@tiptap/extension-image": "3.35.2",
+    "@tiptap/extension-table": "3.35.2",
+    "@tiptap/extension-text-align": "3.35.2",
+    "@tiptap/extension-text-style": "3.35.2",
+    "@tiptap/starter-kit": "3.35.2",
+    "sanitize-html": "2.18.2",
+    "htmlparser2": "12.0.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
   }
 }

@@ -39,7 +39,7 @@ test('general templates stay out of quotes; per-template drafts and local delive
  try{
   const {e,admin,client,c}=await setup(directory);
   let library=await e.api('quote_email_templates',{},admin);const template=library.items.find(t=>t.kind==='GENERAL');
-  assert.equal(library.items.filter(t=>t.kind==='GENERAL').length,1);
+  assert.equal(library.items.filter(t=>t.kind==='GENERAL').length,3);
   assert.ok((await e.api('quote_email_preview',{case_id:c.id},admin)).templates.every(t=>t.kind==='QUOTE'));
   await assert.rejects(e.api('quote_email_template_manage',{mode:'default',id:template.id,library_revision:library.revision},admin),/견적 안내/);
   const preview=await e.api('notification_email_preview',{case_id:c.id,template_id:template.id},admin);
@@ -64,7 +64,7 @@ test('general templates stay out of quotes; per-template drafts and local delive
   await assert.rejects(e.api('notification_email_preview',{case_id:c.id,template_id:template.id},admin,String(c.id)),err=>err.status===403);
   const restarted=await createWorkflow({seed,directory,defaultPassword:password});
   assert.equal((await restarted.api('notification_email_preview',{case_id:c.id,template_id:template.id},admin)).draft.body,email.body);
-  assert.equal((await restarted.api('quote_email_templates',{},admin)).items.filter(t=>t.kind==='GENERAL').length,1);
+  assert.equal((await restarted.api('quote_email_templates',{},admin)).items.filter(t=>t.kind==='GENERAL').length,3);
  }finally{await rm(directory,{recursive:true,force:true});}
 });
 

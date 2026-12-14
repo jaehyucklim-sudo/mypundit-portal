@@ -1,6 +1,7 @@
 import {randomUUID} from 'node:crypto';
 import {quoteEmailTemplate,validateEmailDraft} from '../src/quote-email.js';
 import {notificationTemplate,validateNotificationDraft} from '../src/notification-email.js';
+import {submissionCompleteTemplate,temporaryPasswordTemplate} from '../src/progress-email.js';
 
 const fail=(message,status=400)=>{throw Object.assign(new Error(message),{status});};
 const timestamp=()=>new Date().toISOString();
@@ -17,6 +18,14 @@ export function initializeEmailTemplates(state){
     library.items.push({...notificationTemplate,id:'notification-general',name:'범용 알림',active:true,updated_at:null});
     library.general_initialized=true;library.revision++;
   }
+  if(!library.submission_template_initialized){
+    library.items.push({...submissionCompleteTemplate,id:'notification-submission-complete',name:'자료 제출 완료 안내',active:true,updated_at:null});
+    library.submission_template_initialized=true;library.revision++;
+  }
+  if(!library.password_template_initialized){
+    library.items.push({...temporaryPasswordTemplate,id:'notification-temporary-password',name:'임시 비밀번호 발급 안내',active:true,updated_at:null});
+    library.password_template_initialized=true;library.revision++;
+  }
 }
 export function defaultEmailTemplate(state){
   const library=state.quote_email_templates;
@@ -29,7 +38,7 @@ export function emailTemplateLibrary(state,canManage,kind){
 function validatedFields(value,kind){
   if(kind==='GENERAL')return validateNotificationDraft(value,{template:true});
   const fields=validateEmailDraft(value);
-  for(const text of Object.values(fields))for(const [,key] of text.matchAll(/\{\{(.*?)\}\}/g)){
+  for(const text of [...Object.values(fields),...Object.values(fields.rich||{})].filter(v=>typeof v==='string'))for(const [,key] of text.matchAll(/\{\{(.*?)\}\}/g)){
     if(!['고객명','담당자명','담당자이메일','케이스명'].includes(key))fail('사용할 수 없는 자동 입력 변수입니다: '+key);
   }
   return fields;
@@ -50,7 +59,8 @@ export function manageEmailTemplate(state,value,actorId){
     if(!item||value.mode==='duplicate'){
       item={id:(kind==='GENERAL'?'notification-':'quote-')+randomUUID(),kind,active:true,revision:0};library.items.push(item);
     }
-    Object.assign(item,fields,{name});
+    // A legacy/plain-text save must not retain stale HTML that overrides the new wording.
+    delete item.rich;Object.assign(item,fields,{name});
   }else if(value.mode==='default'){
     if(!item?.active)fail('사용 중인 템플릿만 기본으로 지정할 수 있습니다.');
     if(item.kind!=='QUOTE')fail('견적 안내 형식만 기본 견적 템플릿으로 지정할 수 있습니다.');

@@ -38,9 +38,9 @@ test('new rich fields survive template/draft save and restart; local delivery is
  const seed=JSON.parse(await readFile(new URL('../public/workflow-seed.json',import.meta.url),'utf8')),password='FilingEmailTest!2026';
  try{
   const e=await createWorkflow({seed,directory,defaultPassword:password}),token=(await e.api('login',{login:'admin',password})).token;
-  for(const [id,key] of [['notification-draft-complete','step_2_body'],['notification-filing-complete','notice']]){
+  for(const [id,key] of [['notification-draft-complete','step_4_body'],['notification-filing-complete','notice']]){
    const library=await e.api('quote_email_templates',{},token),template=library.items.find(t=>t.id===id);
-   const saved=await e.api('quote_email_template_manage',{...template,mode:'save',rich:{[key]:'<p><strong>{{고객명}}</strong> 서식 보존</p>'},library_revision:library.revision},token);
+   const saved=await e.api('quote_email_template_manage',{...template,...(key==='step_4_body'?{step_count:'4',step_4_title:'추가 확인'}:{}),mode:'save',rich:{[key]:'<p><strong>{{고객명}}</strong> 서식 보존</p>'},library_revision:library.revision},token);
    const preview=await e.api('notification_email_preview',{case_id:34,template_id:id},token);
    const payload={case_id:34,template_id:id,template_revision:saved.revision,revision:0,email:preview.draft};
    const draft=await e.api('notification_email_draft_save',payload,token),before=e.exportState();

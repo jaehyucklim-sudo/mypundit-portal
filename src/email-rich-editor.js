@@ -25,10 +25,10 @@ async function imageData(file){
  throw Error('사진 용량을 줄이지 못했습니다. 더 작은 사진을 선택해 주세요.');
 }
 
-export function mountEmailEditors(form,value={}){
- stylesheet();destroyEmailEditors(form);const instances=[];forms.set(form,instances);
+export function mountEmailEditors(form,value={},{append=false}={}){
+ stylesheet();if(!append)destroyEmailEditors(form);const instances=append?(forms.get(form)||[]):[];forms.set(form,instances);
  for(const area of form.querySelectorAll('textarea[name]')){
-  if(!richKeys.includes(area.name))continue;
+  if(!richKeys.includes(area.name)||instances.some(item=>item.area===area))continue;
   const name=area.name,label=area.getAttribute('aria-label')||name,required=area.required;
   let initial=value.rich?.[name],touched=false,silent=false,expanded=null,readonly=false;
   // Keep the backing control in the form. The editor can move to a larger dialog.
@@ -85,7 +85,7 @@ export function readEmailForm(form){
  return {...result,...(Object.keys(rich).length?{rich}:{})};
 }
 export function setEmailForm(form,value){for(const el of form.querySelectorAll('[name]'))if(value[el.name]!==undefined)el.value=value[el.name];for(const item of forms.get(form)||[])item.set(value);}
-export function setEmailEditorsReadOnly(form,readonly){for(const item of forms.get(form)||[])item.editable(!readonly);}
+export function setEmailEditorsReadOnly(form,readonly){for(const item of forms.get(form)||[])item.editable(!readonly);for(const button of form.querySelectorAll('[data-editor-action]'))button.disabled=readonly||button.dataset.disabledWhenIdle==='true';}
 export function showEmailEditPane(form){const layout=form.closest('.qe-layout,.qt-editor');if(!layout)return;layout.dataset.pane='edit';layout.parentElement.querySelectorAll('.qe-mobile-tabs button,.qt-editor-tabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pane==='edit')));}
 export function validateEmailEditors(form){const items=forms.get(form)||[];if(items.some(item=>item.editor.isEmpty&&item.editor.options.editorProps.attributes['aria-required']==='true'||item.area.value.length>item.area.maxLength))showEmailEditPane(form);return items.every(item=>item.valid());}
-export function destroyEmailEditors(form){for(const item of forms.get(form)||[])item.destroy();forms.delete(form);}
+export function destroyEmailEditors(form,within){const keep=[];for(const item of forms.get(form)||[]){if(!within||within.contains(item.area))item.destroy();else keep.push(item);}if(within)forms.set(form,keep);else forms.delete(form);}

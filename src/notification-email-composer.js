@@ -1,6 +1,7 @@
 import {mountEmailEditors,readEmailForm,setEmailForm,setEmailEditorsReadOnly,validateEmailEditors,destroyEmailEditors} from './email-rich-editor.js';
 import {emailEscape as h} from './quote-email.js';
 import {notificationFieldMarkup,notificationValues,validateNotificationDraft,buildNotificationEmail} from './notification-email.js';
+import {mountNotificationSteps} from './notification-step-editor.js';
 
 export async function openNotificationComposer({api,template,signal,confirmDiscard,onSent=()=>{}}){
   const cases=await api('cases');
@@ -45,7 +46,7 @@ export async function openNotificationComposer({api,template,signal,confirmDisca
     if(dirty()&&!await confirmDiscard('받을 고객 변경','현재 작성 중인 알림을 버리고 다른 고객을 선택할까요?','고객 변경')){filterCases();return;}
     void work(async()=>{
       let result;try{result=await api('notification_email_preview',{case_id:next,template_id:template.id});}catch(e){picker.value=caseId;throw e;}
-      if(closed)return;data=result;caseId=next;form.hidden=false;destroyEmailEditors(form);form.innerHTML=notificationFieldMarkup(data.draft);mountEmailEditors(form,data.draft);setEmailEditorsReadOnly(form,true);
+      if(closed)return;data=result;caseId=next;form.hidden=false;destroyEmailEditors(form);form.innerHTML=notificationFieldMarkup(data.draft);mountEmailEditors(form,data.draft);mountNotificationSteps(form,{confirmRemove:confirmDiscard});setEmailEditorsReadOnly(form,true);
       saved=JSON.stringify(notificationValues(data.draft));
       const recipient=dialog.querySelector('.qe-recipient');recipient.hidden=false;recipient.innerHTML=`<span>받는 사람</span><strong>${h(data.model.customer.name)}</strong><div>${h(data.model.customer.email)}</div><p>${h(data.model.case.name)}</p>`;
       dialog.querySelector('.qe-notification-empty').hidden=true;iframe.hidden=false;dialog.querySelector('.qe-preview-head p').textContent='입력한 내용이 이 고객의 알림에만 적용됩니다.';

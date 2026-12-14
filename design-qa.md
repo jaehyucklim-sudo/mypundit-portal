@@ -56,3 +56,9 @@ Verified desktop and 390×844 mobile: partial names, case-name/multiple-word sea
 Added 신고서 초안 완료 안내 with three editable numbered steps and 세금 신고 최종 완료 안내 with an optional additional-notice panel, following the supplied references. Both reuse Pretendard, rich editing, customer variables, drafts and immutable local delivery. Existing templates are preserved; new presets seed only once. Customer-specific bank/amount/schedule text is edited per customer.
 
 Verified desktop/390px layouts, step rich editing and save/reopen, notice hide/show, customer draft save/reopen/local delivery, and mobile preview. Full 54/54 tests, syntax and build passed. [Visual and interaction evidence](qa/filing-email/verification.md).
+
+## 2026-12-14 — Dynamic notification steps
+
+Extended REVIEW steps from a fixed three to an editable list (0–20), reusing fields, secondary buttons and confirmation dialogs. Template settings and customer composers both support add/remove, automatic numbering and rich content preservation. Existing three-step data stays compatible without rewriting saved templates or mail.
+
+Verified desktop and 390×844: add a fourth rich step, save/reopen, cancel/confirm middle deletion, all-delete/add recovery, customer draft reopen and local send. Mobile editor/preview widths 342/342. Full 57/57 tests, syntax and build passed. [Before/after and checks](qa/email-steps/verification.md).

@@ -1,4 +1,5 @@
-// GitHub Pages has no server. Only read the public fixture and static assets over HTTP.
+// GitHub Pages review only. Keep sessions and attachments local.
+import {access,exchange,applyWorkspace,workspace,mergeCreated,pickDecision} from './shared.js';
 import {createWorkflow} from '../server/workflow.mjs';
 import {reviewAccounts} from './accounts.js';
 import {revision} from '../server/workflow-platform.mjs';
@@ -54,15 +55,102 @@ export async function reviewFetch(url,options = {}) {
         const {importSheet} = await import('../server/excel.mjs');
         return importSheet(action,input.file,await app.api('templates',input,token,preview));
       }
-      const result = await app.api(action,input,token,preview,{key: options.headers?.['Idempotency-Key']});
-      if (action === 'login') localStorage.setItem(session,result.token);
-      if (action === 'logout') localStorage.removeItem(session);
-      return result;
+      return sharedApi(action,input,token,preview,{key: options.headers?.['Idempotency-Key']});
     });
     return Response.json({ok:true,data});
   } catch (error) {
     return Response.json({ok:false,message:error.message,fields:error.fields},{status:error.status || 400});
   }
+}
+
+
+// The browser's workflow remains responsible for permissions, validation and undo on failure.
+// One server revision covers the staff directory, cases, quotes and template library.
+const staffWrites=new Set(['account_create','user_save','assign_customer','case_save','case_rename','case_delete',
+  'quote_send','quote_email_send','quote_save','balance_quote_issue','review_action','quote_email_template_manage','quote_email_template_save']);
+const refreshOn=new Set(['session','users','cases','case','customer','quote','quote_email_templates','quote_email_preview']);
+const syncKey=session+':shared-v1';
+const migratedKey=syncKey+':imported';
+let checkedAt=0;
+async function hydrate(remote) {
+  const policy=reviewAccounts();
+  const initialize=policy.initialize;
+  policy.initialize=async (state,id,createCase)=>{
+    await initialize(state,id,createCase);
+    applyWorkspace(state,id,createCase,policy.initialHash,remote);
+  };
+  store.importing=true;
+  try {engine=await createWorkflow({seed,directory:store,portalOrigin:location.origin,accountPolicy:policy});}
+  finally {store.importing=false;}
+}
+async function pull(sync,first) {
+  const auth=sync.auth;
+  const view=await exchange(auth,{op:auth.login?'customer':'load',version:first?undefined:sync.version});
+  if (!view.unchanged) {
+    if (auth.login) {
+      if (view.account) await hydrate({accounts:[view.account],customer:true});
+    } else {
+      const before=workspace(engine.exportState());
+      const remote=view.state;
+      let migrate=!remote;
+      if (remote) {
+        if (first && !localStorage.getItem(migratedKey)) migrate=mergeCreated(before,remote);
+        await hydrate(remote);
+      }
+      if (migrate) {
+        const saved=await exchange(auth,{op:'save',version:view.version,state:workspace(engine.exportState())});
+        view.version=saved.version;
+      }
+      if (first) localStorage.setItem(migratedKey,"1");
+    }
+    sync.version=view.version;
+  }
+  checkedAt=Date.now();
+  return !!view.account;
+}
+async function sharedApi(action,input,token,preview,options) {
+  if (action==='login') {
+    const known=await reviewAccounts().find(engine.exportState().users,input.login);
+    const staff=known && known.role!=='CUSTOMER';
+    const auth=await access(input.password,input.login,staff);
+    const sync={auth};
+    if (auth && !staff) {
+      const found=await pull(sync,true);
+      if (!found && known?.sharedId && !known.reviewAlias) throw Object.assign(Error('아이디 또는 비밀번호가 올바르지 않습니다.'),{status:401});
+    }
+    const result=await engine.api(action,input,token);
+    if (auth && staff) await pull(sync,true);
+    localStorage.setItem(session,result.token);
+    localStorage.setItem(syncKey,JSON.stringify({...sync,token:result.token}));
+    return result;
+  }
+  if (action==='logout') {
+    try {return await engine.api(action,input,token);}
+    finally {localStorage.removeItem(session);localStorage.removeItem(syncKey);checkedAt=0;}
+  }
+  const sync=JSON.parse(localStorage.getItem(syncKey)||'null');
+  if (token && sync?.token!==token && !['find_id','reset_request','reset','local_mail'].includes(action))
+    throw Object.assign(Error('공용 검토본에 다시 로그인해 주세요.'),{status:401});
+  if (!token || !sync?.auth) return engine.api(action,input,token,preview,options);
+  const actor=engine.actorFor(token);
+  if (refreshOn.has(action) && Date.now()-checkedAt>4000) {
+    await pull(sync,false);
+    localStorage.setItem(syncKey,JSON.stringify(sync));
+  }
+  const customer=actor.role==='CUSTOMER';
+  const decision=customer && action==='review_action' && engine.exportState().cases[input.case_id]?.context.reviews
+    .some(r=>r.target_type==='QUOTE' && String(r.id)===String(input.id));
+  const sharing=(!customer && staffWrites.has(action)) || decision;
+  if (sharing) store.publish=async state=>{
+    const data=decision ? {op:'decision',...pickDecision(input,state)} : {op:'save',state:workspace(state)};
+    const saved=await exchange(sync.auth,{...data,version:sync.version});
+    sync.version=saved.version;
+    checkedAt=Date.now();
+    localStorage.setItem(syncKey,JSON.stringify(sync));
+  };
+  try {return await engine.api(action,input,token,preview,options);}
+  catch(error){if(error.status===409) checkedAt=0;throw error;}
+  finally {delete store.publish;}
 }
 
 async function fileData(href) {

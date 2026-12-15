@@ -43,7 +43,7 @@ async function get(table,key) {
 export const revision = async () => (await get('portal','revision')) || 0;
 export const loadState = async store => {
   const state = await get('portal','state');
-  store.restoring = state?.reviewAccountVersion === accountVersion;
+  store.restoring = !store.importing && state?.reviewAccountVersion === accountVersion;
   return state;
 };
 export async function loadBytes(store,name) {
@@ -55,6 +55,7 @@ export const saveBytes = async (store,name,bytes) => store.pending.set(name,byte
 export async function saveState(store,state) {
   // createWorkflow normalizes on startup. Do not dirty other tabs on a simple reload.
   if (store.restoring) { store.restoring = false; return; }
+  if (store.publish) await store.publish(state);
   const db = await open();
   await new Promise((resolve,reject) => {
     const tx = db.transaction(['portal','files'],'readwrite');

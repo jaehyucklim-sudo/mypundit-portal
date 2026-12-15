@@ -68,6 +68,6 @@ export function setUpAccountForm(form,customer) {
   if (customer) {
     field.querySelector('.account-field-help').textContent = '첫 로그인 때 비밀번호를 변경할 필요가 없습니다.';
     const heading = document.querySelector('.account-page-head p');
-    if (heading) heading.textContent = '계정을 만든 뒤 이 브라우저에서 로그아웃하고, 등록한 이메일과 공통 테스트 비밀번호로 로그인하세요.';
+    if (heading) heading.textContent = '등록한 이메일과 공통 테스트 비밀번호로 다른 PC에서도 로그인할 수 있습니다.';
   }
 }

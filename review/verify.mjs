@@ -100,3 +100,31 @@ test('existing accounts migrate once, customer creation produces an immediately 
   assert.equal(reopened.exportState().users.length,snapshot.users.length+1);
   await assert.rejects(reopened.api('account_create',info,session.token),e=>e.status===403);
 });
+
+import {workspace,applyWorkspace} from '../dist/github-pages/mypundit-portal/review/shared.js';
+test('shared staff edits hydrate another profile without copying browser secrets or files',async()=>{
+  const original=await createWorkflow({seed,accountPolicy:policy});
+  const {token}=await account(original,'admin');
+  const email='isolated-test@example.invalid';
+  const customer=await original.api('account_create',{email,name:'공동 검토',staff_id:2,business_year:2026,kind:'REGULAR'},token);
+  const {id:case_id}=(await original.api('cases',{},token)).find(c=>c.customer_id===customer.id);
+  const quote=await original.api('quote_save',{case_id,items:[{name:'서비스',quantity:2,unit_price:300000}],deposit:330000},token);
+  await original.api('quote_send',{case_id,revision:quote.revision},token);
+  const shared=workspace(original.exportState());
+  assert.ok(!JSON.stringify(shared).includes(token));
+  const row=shared.accounts.find(a=>a.email===email);
+  for (const field of ['office_memo','password_hash','password','sessions','files']) assert.equal(row[field],undefined);
+  const second=await createWorkflow({seed,accountPolicy:{...policy,async initialize(state,id,createCase){
+    await policy.initialize(state,id,createCase);
+    applyWorkspace(state,id,createCase,policy.initialHash,structuredClone(shared));
+  }}});
+  const login=await account(second,email);
+  const cases=await second.api('cases',{},login.token);
+  assert.equal(cases.length,1);
+  const sent=await second.api('quote',{case_id:cases[0].id},login.token);
+  assert.equal(sent.total,660000);
+  assert.equal(sent.deposit,330000);
+  const other=await account(second,'admin');
+  await second.api('case_rename',{case_id:cases[0].id,name:'관리자 2 수정'},other.token);
+  assert.equal(workspace(second.exportState()).accounts.find(a=>a.email===email).cases[0].name,'관리자 2 수정');
+});

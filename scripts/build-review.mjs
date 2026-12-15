@@ -10,7 +10,7 @@ const paths = execFileSync('git',['ls-files','-z','public','src'],{encoding:'utf
   .filter(name => /^(?:src\/.*\.(?:js|css)|public\/(?:(?:pages|sub|external|uploaded|downloads|vendor)\/.+|workbook-seed\.json|portal-date2\.js|local-mail\.html))$/.test(name));
 paths.push(...execFileSync('git',['ls-files','-z','review/fonts'],{encoding:'utf8'}).split('\0').filter(Boolean));
 paths.push('server/workflow.mjs','server/validation.mjs','server/excel.mjs','server/quote-email-templates.mjs',
-           'review/workflow-platform.mjs','review/api.js','review/file.js');
+           'review/workflow-platform.mjs','review/api.js','review/file.js','review/accounts.js','review/demo-verifiers.js');
 const output = path => join(out,path);
 const directories = new Map();
 async function prepare(path) {
@@ -43,6 +43,14 @@ function render(path,text) {
     text = patch(text,'if(e.status===401){window.location.replace(',
       "if(e.status===401){sessionStorage.setItem('mypundit-portal:next',location.href);window.location.replace(");
   }
+  if (path === 'src/office-runtime.js') {
+    text = "import {setUpAccountForm} from '../review/accounts.js';\n"+patch(text,
+      "bindForm('office-account2',async v=>",
+      "if (!u) setUpAccountForm(document.getElementById('office-account2'),customerForm);\n  bindForm('office-account2',async v=>");
+  }
+  if (path === 'server/workflow.mjs') {
+    text = patch(text,"defaultPassword='MypunditLocal!2026'","defaultPassword=null");
+  }
   if (path === 'src/app-runtime.js') {
     text = "import {loginTarget} from '../review/api.js';\n" + patch(text,
       "base+(result.actor.role==='CUSTOMER'?'app/dashboard.php'+quote:'admin/index.php')",
@@ -63,7 +71,7 @@ function render(path,text) {
   if (path === 'pages/login.html') {
     text = patch(text,'<h2>로그인</h2>','<h2>공개 검토용 로그인</h2>');
     text = text.replace(/<div class="login-help">[\s\S]*?<\/div>/,
-      '<div class="login-help"><p class="login-help-contact">관리자 <strong>admin</strong> · 고객 <strong>bomoon1234@gmail.com</strong><br>공통 비밀번호 <strong>MypunditLocal!2026</strong></p><p class="login-help-contact">변경 내용은 이 브라우저에만 저장됩니다.<br>실제 개인정보나 비밀번호는 입력하지 마세요.</p></div>');
+      '<div class="login-help"><p class="login-help-contact">관리자 <strong>admin</strong> · 고객 <strong>bomoon1234@gmail.com</strong><br>기존 고객은 등록한 이메일로 로그인할 수 있습니다.</p><p class="login-help-contact">전달받은 공통 테스트 비밀번호를 입력해 주세요.<br>변경 내용은 이 브라우저에만 저장됩니다.<br>실제 개인정보나 비밀번호는 입력하지 마세요.</p></div>');
   }
   return rebase(text);
 }

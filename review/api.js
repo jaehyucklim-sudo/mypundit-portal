@@ -1,5 +1,6 @@
 // GitHub Pages has no server. Only read the public fixture and static assets over HTTP.
 import {createWorkflow} from '../server/workflow.mjs';
+import {reviewAccounts} from './accounts.js';
 import {revision} from '../server/workflow-platform.mjs';
 
 const session = 'mypundit-portal:review-session';
@@ -16,7 +17,7 @@ async function run(work) {
     }
     store = {revision:version,pending:new Map()};
     engine = null;
-    engine = await createWorkflow({seed,directory:store,portalOrigin:location.origin});
+    engine = await createWorkflow({seed,directory:store,portalOrigin:location.origin,accountPolicy:reviewAccounts()});
   }
   try { return await work(engine,localStorage.getItem(session) || ''); }
   finally { store.pending.clear(); }
@@ -48,6 +49,7 @@ export async function reviewFetch(url,options = {}) {
       return Response.json({ok:false,message:'로그인해 주세요.'},{status:401});
     const data = await serialized(async (app,token) => {
       const input = {...params,...body};
+      if (action === 'account_create') { input.role='CUSTOMER'; input.login=String(input.email || '').trim(); }
       if (action === 'stocks_import' || action === 'pfic_import') {
         const {importSheet} = await import('../server/excel.mjs');
         return importSheet(action,input.file,await app.api('templates',input,token,preview));

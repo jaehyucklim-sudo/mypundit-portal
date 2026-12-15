@@ -13,12 +13,8 @@ async function encode(password, salt) {
   const bits = await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:encoder.encode(salt),iterations:150000},key,256);
   return salt + ':' + hex(bits);
 }
-let publicExample;
-export function hash(password) {
-  // All fixture accounts start with the same publicly documented demonstration password.
-  if (password === 'MypunditLocal!2026') return publicExample ??= encode(password,randomHex(16));
-  return encode(password,randomHex(16));
-}
+export const accountVersion = 2;
+export const hash = password => encode(password,randomHex(16));
 export async function matches(password,encoded) {
   return encoded === await encode(password,encoded.split(':')[0]);
 }
@@ -47,7 +43,7 @@ async function get(table,key) {
 export const revision = async () => (await get('portal','revision')) || 0;
 export const loadState = async store => {
   const state = await get('portal','state');
-  store.restoring = !!state;
+  store.restoring = state?.reviewAccountVersion === accountVersion;
   return state;
 };
 export async function loadBytes(store,name) {

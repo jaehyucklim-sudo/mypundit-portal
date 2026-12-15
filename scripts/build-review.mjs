@@ -6,6 +6,25 @@ import {initializeEmailTemplates} from '../server/quote-email-templates.mjs';
 
 const base = '/mypundit-portal';
 const out = 'dist/github-pages' + base;
+const release = execFileSync('git',['rev-parse','--short=12','HEAD'],{encoding:'utf8'}).trim();
+const stamp = '?v=' + release;
+
+// Pages keeps files for ten minutes. Tie each module graph and its templates to the same revision.
+function versioned(path,content) {
+  if (/^(src|review|server)\/.*\.m?js$/.test(path)) {
+    content = content.replace(/((?:\bfrom\s*|\bimport\s*\(?\s*)["']\.{1,2}\/[\w./-]+\.m?js)(["'])/g,'$1'+stamp+'$2');
+    if (path === 'src/main.js') {
+      content = patch(content,"/pages/manifest.json'", "/pages/manifest.json"+stamp+"'");
+      content = patch(content,"/pages/'+n+'.html'", "/pages/'+n+'.html"+stamp+"'");
+    }
+    if (path === 'review/api.js') content = patch(content,"../workflow-seed.json'", "../workflow-seed.json"+stamp+"'");
+  }
+  if (path.endsWith('.html')) {
+    content = content.replace(/(<script\b[^>]*\bsrc="[^"]+\.js)"/g,'$1'+stamp+'"');
+    if (path==='index.html') content = content.replaceAll('./sub/portal/app/index.html','./sub/portal/app/index.html'+stamp);
+  }
+  return content;
+}
 const paths = execFileSync('git',['ls-files','-z','public','src'],{encoding:'utf8'}).split('\0')
   .filter(name => /^(?:src\/.*\.(?:js|css)|public\/(?:(?:pages|sub|external|uploaded|downloads|vendor)\/.+|workbook-seed\.json|portal-date2\.js|local-mail\.html))$/.test(name));
 paths.push(...execFileSync('git',['ls-files','-z','review/fonts'],{encoding:'utf8'}).split('\0').filter(Boolean));
@@ -20,7 +39,7 @@ async function prepare(path) {
 }
 async function save(path,body) {
   await prepare(path);
-  await writeFile(output(path),body);
+  await writeFile(output(path),versioned(path,body));
 }
 function patch(text,before,after) {
   if (!text.includes(before)) throw Error('Review build entry changed: ' + before);
@@ -100,7 +119,9 @@ await Promise.all(Array.from({length:20},async () => {
   while (paths.length) {
     const source = paths.pop();
     const path = source.replace(/^public\//,'').replace('review/workflow-platform.mjs','server/workflow-platform.mjs');
-    if (/\.(?:js|mjs|css|html)$/.test(path) && !/^(?:(?:src\/)?vendor|external|review|sub\/portal\/js)\//.test(path)) {
+    if (/^review\/.*\.js$/.test(path)) {
+      await save(path,await readFile(source,'utf8'));
+    } else if (/\.(?:js|mjs|css|html)$/.test(path) && !/^(?:(?:src\/)?vendor|external|review|sub\/portal\/js)\//.test(path)) {
       await save(path,render(path,await readFile(source,'utf8')));
     } else {
       await prepare(path);

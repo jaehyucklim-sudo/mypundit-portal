@@ -27,9 +27,15 @@ test('only review assets and public seed reach the Pages root',async () => {
   await access(root+'review/fonts/LICENSE.txt');
   assert.match(await read('pages/login.html'),/공개 검토용 로그인/);
   assert.match(await read('src/local-api.js'),/await reviewFetch/);
+  const version = (await read('src/main.js')).match(/local-api\.js(\?v=[a-f0-9]+)/)?.[1];
+  assert(version);
+  assert((await read('src/main.js')).includes("/pages/'+n+'.html"+version));
+  assert((await read('src/local-api.js')).includes('../review/api.js'+version));
+  assert((await read('review/api.js')).includes('./accounts.js'+version));
+  assert((await read('review/api.js')).includes('../workflow-seed.json'+version));
   for (const path of ['admin/index','admin/customer-detail','admin/customer-cases','app/dashboard','app/index','app/find-id','app/find-pw']) {
     const html = await read('sub/portal/'+path+'.html');
-    assert(html.includes('src="'+base+'src/main.js"'));
+    assert(html.includes('src="'+base+'src/main.js'+version+'"'));
   }
   for (const file of ['src/main.js','pages/login.html','pages/admin-settings-staff.html']) {
     assert.doesNotMatch(await read(file),/["']\/(sub|src|pages|uploaded|vendor)\//);

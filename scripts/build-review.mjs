@@ -63,9 +63,9 @@ function render(path,text) {
       "if(e.status===401){sessionStorage.setItem('mypundit-portal:next',location.href);window.location.replace(");
   }
   if (path === 'src/office-runtime.js') {
-    text = "import {setUpAccountForm} from '../review/accounts.js';\n"+patch(text,
+    text = "import {setUpAccountForm} from '../review/accounts.js';\nimport {customerPassword} from '../review/api.js';\n"+patch(text,
       "bindForm('office-account2',async v=>",
-      "if (!u) setUpAccountForm(document.getElementById('office-account2'),customerForm);\n  bindForm('office-account2',async v=>");
+      "if (!u) setUpAccountForm(document.getElementById('office-account2'),customerForm,customerForm ? await customerPassword() : '');\n  bindForm('office-account2',async v=>");
   }
   if (path === 'server/workflow.mjs') {
     text = patch(text,"defaultPassword='MypunditLocal!2026'","defaultPassword=null");

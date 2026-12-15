@@ -27,6 +27,7 @@ test('only review assets and public seed reach the Pages root',async () => {
   await access(root+'review/fonts/LICENSE.txt');
   assert.match(await read('pages/login.html'),/공개 검토용 로그인/);
   assert.match(await read('src/local-api.js'),/await reviewFetch/);
+  assert.match(await read('src/office-runtime.js'),/customerForm \? await customerPassword\(\)/);
   const version = (await read('src/main.js')).match(/local-api\.js(\?v=[a-f0-9]+)/)?.[1];
   assert(version);
   assert((await read('src/main.js')).includes("/pages/'+n+'.html"+version));

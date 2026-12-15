@@ -47,7 +47,7 @@ export function reviewAccounts(initialHash = demoVerifier) {
   };
 }
 
-export function setUpAccountForm(form,customer) {
+export function setUpAccountForm(form,customer,displayPassword = '') {
   const password = form.elements.namedItem('password');
   if (!password) return;
   const field = password.closest('.ws-field');
@@ -59,7 +59,7 @@ export function setUpAccountForm(form,customer) {
     } else label.textContent = '로그인 비밀번호';
   }
   password.type = 'text';
-  password.value = '공통 비밀번호 자동 적용';
+  password.value = displayPassword || '공통 비밀번호 자동 적용';
   password.readOnly = true;
   password.required = false;
   password.removeAttribute('name');

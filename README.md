@@ -2,6 +2,12 @@
 
 원본 화면을 유지하면서 관리자와 고객이 같은 로컬 데이터를 사용하는 업무 시제품입니다. 견적, 제출·검토, 파일, 서명, 입금 확인과 완료 상태가 다음 화면까지 연결됩니다. 원본 PHP/DB를 받은 프로젝트는 아니며 실제 외부 업무 서버와는 독립적입니다.
 
+## 공개 검토본
+
+[GitHub Pages에서 바로 열기](https://jaehyucklim-sudo.github.io/mypundit-portal/) · [저장 방식과 배포 방법](docs/pages-review.md)
+
+테스트 로그인 정보는 화면에 표시됩니다. 변경 내용은 각 브라우저 안에만 남습니다. 실제 개인정보나 비밀번호는 입력하지 마세요.
+
 ## 실행
 
 이 저장소 폴더에서 `npm run dev`를 실행합니다. Node.js 22 이상이 필요하고 패키지 설치는 필요하지 않습니다. 기본 주소는 http://127.0.0.1:4173 입니다. 기존 작업 PC에서는 상위 폴더의 `로컬 포털 시작.cmd`도 사용할 수 있습니다.
@@ -41,7 +47,7 @@ GitHub에는 실행 코드·화면 자산과 사용자가 가상 정보라고 �
 
 ## 검증과 전달
 
-`npm test`, `npm run check`, `node scripts/audit-routes.mjs`, `npm run build`로 확인합니다. 빌드된 화면은 `dist/client`, 로컬 API는 `server`에 있으므로 전달할 때 프로젝트 전체가 필요합니다. 정적 파일만 호스팅하면 업무 기능은 작동하지 않습니다. `npm run preview`는 빌드된 화면과 같은 로컬 API를 함께 실행합니다. 배포는 하지 않았습니다.
+`npm test`, `npm run check`, `node scripts/audit-routes.mjs`, `npm run build`로 확인합니다. 빌드된 화면은 `dist/client`, 로컬 API는 `server`에 있으므로 전달할 때 프로젝트 전체가 필요합니다. 기본 빌드는 Node.js 서버가 필요합니다. GitHub Pages용 별도 빌드는 브라우저 안에서 업무 기능을 실행합니다. `npm run preview`는 빌드된 화면과 같은 로컬 API를 함께 실행합니다. 로컬 서버용 빌드와 Pages용 검토본은 별도로 관리합니다.
 
 [검증 보고서](design-qa.md)와 [개발사 전달 안내](개발사-전달-안내.md)를 참고하세요.
 

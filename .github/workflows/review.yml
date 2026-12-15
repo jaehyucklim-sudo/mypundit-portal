@@ -1,0 +1,34 @@
+name: Publish portal review
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - run: node scripts/build-review.mjs
+      - run: node --test review/verify.mjs
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist/github-pages/mypundit-portal
+      - uses: actions/deploy-pages@v4
+        id: deploy

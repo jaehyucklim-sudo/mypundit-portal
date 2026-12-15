@@ -1,4 +1,4 @@
-import {randomUUID} from 'node:crypto';
+import {randomUUID} from './workflow-platform.mjs';
 import {quoteEmailTemplate,validateEmailDraft} from '../src/quote-email.js';
 import {notificationTemplate,validateNotificationDraft} from '../src/notification-email.js';
 import {submissionCompleteTemplate,temporaryPasswordTemplate,draftCompleteTemplate,filingCompleteTemplate} from '../src/progress-email.js';
